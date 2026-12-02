@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آل ناصر العقارية | عقارك في مصر… وأنت في مكانك</title>
+<meta name="description" content="آل ناصر العقارية، شركة استثمار عقاري مرخّصة. بحث · تقييم · إدارة · عائد. عقارك في مصر… وأنت في مكانك.">
+<link rel="icon" type="image/svg+xml" href="logo-emerald.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --emerald:#0E3B33;
+    --emerald-deep:#0A2C26;
+    --bronze:#B5713F;
+    --ivory:#FAF7F1;
+    --ink:#1d2a27;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Cairo',system-ui,sans-serif;background:var(--ivory);color:var(--ink);line-height:1.8}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ===== Header ===== */
+  header{position:fixed;top:0;right:0;left:0;z-index:50;background:rgba(14,59,51,.92);backdrop-filter:blur(8px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .nav img{height:44px}
+  .nav .links{display:flex;gap:28px}
+  .nav a{color:var(--ivory);text-decoration:none;font-weight:600;font-size:15px;opacity:.9}
+  .nav a:hover{opacity:1;color:var(--bronze)}
+  .nav .cta{background:var(--bronze);color:#fff;padding:8px 20px;border-radius:99px}
+  .nav .cta:hover{color:#fff;opacity:1}
+  @media(max-width:720px){.nav .links{gap:14px}.nav .links a:not(.cta){display:none}.nav img{height:38px}}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;color:var(--ivory)}
+  .hero::before{content:"";position:absolute;inset:0;background:url('hero.jpg') center/cover;filter:saturate(.9)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,44,38,.96) 8%,rgba(10,44,38,.55) 55%,rgba(10,44,38,.35))}
+  .hero .wrap{position:relative;z-index:2;padding-top:120px;padding-bottom:80px;text-align:center}
+  .hero .logo{width:180px;margin:0 auto 28px;filter:drop-shadow(0 6px 24px rgba(0,0,0,.35))}
+  .hero h1{font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.35}
+  .hero p.tag{font-size:clamp(17px,2.4vw,23px);color:var(--bronze);font-weight:700;margin-top:14px}
+  .hero p.sub{max-width:620px;margin:18px auto 0;opacity:.92;font-size:16px}
+  .hero .btn{display:inline-block;margin-top:34px;background:var(--bronze);color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:14px 42px;border-radius:99px;transition:background-color .2s,box-shadow .2s}
+  .hero .btn:hover{background:#c58250}
+  .hero .btn:active{transform:translateY(1px)}
+  a:focus-visible{outline:3px solid var(--bronze);outline-offset:3px;border-radius:6px}
+
+  /* ===== Sections ===== */
+  section{padding:88px 0}
+  .kicker{color:var(--bronze);font-weight:700;font-size:14px}
+  h2{font-size:clamp(26px,3.6vw,38px);font-weight:900;color:var(--emerald);margin-top:6px}
+  .lead{max-width:680px;margin-top:14px;font-size:17px;color:#3c4a46}
+
+  /* ===== About ===== */
+  .about .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .about img{border-radius:20px;box-shadow:0 24px 60px rgba(14,59,51,.22)}
+  @media(max-width:860px){.about .grid{grid-template-columns:1fr}}
+  .about .badge-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .about .badge-row span{background:#fff;border:1px solid #e9e2d6;border-radius:99px;font-size:13px;font-weight:700;color:var(--emerald);padding:6px 16px}
+
+  /* ===== Services ===== */
+  .services{background:var(--emerald);color:var(--ivory)}
+  .services h2{color:var(--ivory)}
+  .services .lead{color:#cfe0da}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+  @media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.steps{grid-template-columns:1fr}}
+  .step{background:rgba(250,247,241,.06);border:1px solid rgba(250,247,241,.16);border-radius:18px;padding:26px 24px}
+  .step .num{font-size:15px;font-weight:900;color:var(--bronze);font-variant-numeric:lining-nums}
+  .step b{display:block;font-size:21px;font-weight:900;margin-top:6px}
+  .step p{font-size:14.5px;color:#cfe0da;margin-top:8px}
+
+  /* ===== Contact ===== */
+  .contact .box{background:#fff;border:1px solid #e9e2d6;border-radius:24px;padding:52px 40px;text-align:center;box-shadow:0 20px 50px rgba(14,59,51,.08)}
+  .contact .btn{display:inline-block;margin-top:26px;background:#25D366;color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:14px 44px;border-radius:99px}
+  .contact .note{font-size:13px;color:#7a8580;margin-top:16px}
+
+  footer{background:var(--emerald-deep);color:#b9cdc6;text-align:center;padding:30px 20px;font-size:13.5px}
+  footer img{height:34px;margin:0 auto 10px;opacity:.9}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <img src="logo-ivory.svg" alt="آل ناصر العقارية">
+    <nav class="links">
+      <a href="#about">من نحن</a>
+      <a href="#services">خدماتنا</a>
+      <a class="cta" href="#contact">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <img class="logo" src="logo-ivory.svg" alt="شعار آل ناصر العقارية">
+    <h1>عقارك في مصر… وأنت في مكانك</h1>
+    <p class="tag">بحث · تقييم · إدارة · عائد</p>
+    <p class="sub">آل ناصر العقارية، شركة استثمار عقاري مرخّصة تخدم المستثمرين من الخليج وخارج مصر في السوق العقاري المصري.</p>
+    <a class="btn" href="#about">تعرّف علينا</a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap grid">
+    <div>
+      <span class="kicker">من نحن</span>
+      <h2>طريقة واضحة لتملّك العقار وإدارته</h2>
+      <p class="lead">آل ناصر العقارية شركة استثمار عقاري مرخّصة تعمل في السوق العقاري المصري، وتخدم المستثمرين من الخليج وخارج مصر. نعمل وفق أربع خطوات واضحة: نبحث عن الفرصة المناسبة، ونقيّم العقار بدقة، ونتولى إدارته، ونضع أمامك العائد.</p>
+      <div class="badge-row">
+        <span>شركة مرخّصة</span><span>خدمة المستثمرين بالخارج</span>
+      </div>
+    </div>
+    <img src="arch.jpg" alt="عمارة حديثة" loading="lazy">
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <span class="kicker">خدماتنا</span>
+    <h2>أربع خطوات، طريق واحد واضح</h2>
+    <p class="lead">نقدّم لك طريقة واضحة لتملّك العقار وإدارته، من أول الفكرة حتى العائد.</p>
+    <div class="steps">
+      <div class="step"><span class="num">01</span><b>بحث</b><p>نختار الفرص العقارية المناسبة لهدفك.</p></div>
+      <div class="step"><span class="num">02</span><b>تقييم</b><p>نقيّم العقار والسعر والعائد المتوقع قبل القرار.</p></div>
+      <div class="step"><span class="num">03</span><b>إدارة</b><p>نتولى إدارة العقار بعد التملّك.</p></div>
+      <div class="step"><span class="num">04</span><b>عائد</b><p>نتابع العائد ونعرضه عليك بوضوح.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="box">
+      <span class="kicker">تواصل معنا</span>
+      <h2>أخبرنا بهدفك من الاستثمار</h2>
+      <p class="lead" style="margin-inline:auto">راسلنا على واتساب، ونرد عليك لنبدأ بالخطوة الأولى.</p>
+      <a class="btn" href="#contact" aria-disabled="true" onclick="return false" style="opacity:.55;cursor:not-allowed">تواصل عبر واتساب (قريباً)</a>
+      <p class="note">نسخة تجريبية — يُضاف رقم التواصل الرسمي عند الاعتماد.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="logo-ivory.svg" alt="آل ناصر العقارية">
+  <p>آل ناصر العقارية © 2026 — شركة استثمار عقاري مرخّصة</p>
+</footer>
+
+</body>
+</html>
