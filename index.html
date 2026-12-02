@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>آل ناصر العقارية | عقارك في مصر… وأنت في مكانك</title>
-<meta name="description" content="آل ناصر العقارية، شركة استثمار عقاري مرخّصة. بحث · تقييم · إدارة · عائد. عقارك في مصر… وأنت في مكانك.">
+<meta name="description" content="آل ناصر العقارية، شركة استثمار عقاري. بحث · تقييم · إدارة · عائد. عقارك في مصر… وأنت في مكانك.">
 <link rel="icon" type="image/svg+xml" href="logo-emerald.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,15 +81,6 @@
   footer{background:var(--emerald-deep);color:#b9cdc6;text-align:center;padding:30px 20px;font-size:13.5px}
   footer img{height:34px;margin:0 auto 10px;opacity:.9}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-
-  /* ===== Stacking slide-over sections ===== */
-  .stack{position:sticky;top:0;border-radius:28px 28px 0 0;box-shadow:0 -18px 40px rgba(10,44,38,.18);min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-  .hero.stack{border-radius:0;box-shadow:none;min-height:100vh}
-  .about.stack{background:var(--ivory);z-index:2}
-  .services.stack{z-index:3}
-  .contact.stack{background:var(--ivory);z-index:4}
-  footer{position:relative;z-index:5}
-  @media(prefers-reduced-motion:reduce){.stack{position:relative;min-height:0;box-shadow:none}.hero.stack{min-height:88vh}}
 </style>
 </head>
 <body>
@@ -105,31 +96,31 @@
   </div>
 </header>
 
-<section class="hero stack">
+<section class="hero">
   <div class="wrap">
     <img class="logo" src="logo-ivory.svg" alt="شعار آل ناصر العقارية">
     <h1>عقارك في مصر… وأنت في مكانك</h1>
     <p class="tag">بحث · تقييم · إدارة · عائد</p>
-    <p class="sub">آل ناصر العقارية، شركة استثمار عقاري مرخّصة تخدم المستثمرين من الخليج وخارج مصر في السوق العقاري المصري.</p>
+    <p class="sub">آل ناصر العقارية، شركة استثمار عقاري تخدم المستثمرين من الخليج وخارج مصر في السوق العقاري المصري.</p>
     <a class="btn" href="#about">تعرّف علينا</a>
   </div>
 </section>
 
-<section class="about stack" id="about">
+<section class="about" id="about">
   <div class="wrap grid">
     <div>
       <span class="kicker">من نحن</span>
       <h2>طريقة واضحة لتملّك العقار وإدارته</h2>
-      <p class="lead">آل ناصر العقارية شركة استثمار عقاري مرخّصة تعمل في السوق العقاري المصري، وتخدم المستثمرين من الخليج وخارج مصر. نعمل وفق أربع خطوات واضحة: نبحث عن الفرصة المناسبة، ونقيّم العقار بدقة، ونتولى إدارته، ونضع أمامك العائد.</p>
+      <p class="lead">آل ناصر العقارية شركة استثمار عقاري تعمل في السوق العقاري المصري، وتخدم المستثمرين من الخليج وخارج مصر. نعمل وفق أربع خطوات واضحة: نبحث عن الفرصة المناسبة، ونقيّم العقار بدقة، ونتولى إدارته، ونضع أمامك العائد.</p>
       <div class="badge-row">
-        <span>شركة مرخّصة</span><span>خدمة المستثمرين بالخارج</span>
+        <span>خدمة المستثمرين بالخارج</span>
       </div>
     </div>
     <img src="arch.jpg" alt="عمارة حديثة" loading="lazy">
   </div>
 </section>
 
-<section class="services stack" id="services">
+<section class="services" id="services">
   <div class="wrap">
     <span class="kicker">خدماتنا</span>
     <h2>أربع خطوات، طريق واحد واضح</h2>
@@ -143,7 +134,7 @@
   </div>
 </section>
 
-<section class="contact stack" id="contact">
+<section class="contact" id="contact">
   <div class="wrap">
     <div class="box">
       <span class="kicker">تواصل معنا</span>
@@ -157,16 +148,8 @@
 
 <footer>
   <img src="logo-ivory.svg" alt="آل ناصر العقارية">
-  <p>آل ناصر العقارية © 2026 — شركة استثمار عقاري مرخّصة</p>
+  <p>آل ناصر العقارية © 2026 — شركة استثمار عقاري</p>
 </footer>
 
-<script>
-(function(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var els=[].slice.call(document.querySelectorAll('.stack'));
-  function fit(){els.forEach(function(e){e.style.top=Math.min(0,innerHeight-e.offsetHeight)+'px'})}
-  addEventListener('resize',fit);addEventListener('load',fit);fit();
-})();
-</script>
 </body>
 </html>
