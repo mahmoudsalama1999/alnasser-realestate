@@ -85,7 +85,8 @@
 
   /* ===== About ===== */
   .about .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:var(--s-64);align-items:center}
-  .about img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:20px;box-shadow:0 24px 60px rgba(14,59,51,.22)}
+  .about-media{position:relative;overflow:hidden;aspect-ratio:3/4;border-radius:20px;background:#EDE7DC;box-shadow:0 24px 60px rgba(14,59,51,.22)}
+  .about-media img{width:100%;height:100%;object-fit:cover}
   @media(max-width:860px){.about .grid{grid-template-columns:1fr;gap:var(--s-32)}}
   .about .badge-row{display:flex;flex-wrap:wrap;gap:var(--s-12);margin-top:var(--s-24)}
   .about .badge-row span{background:#fff;border:1px solid #E9E2D6;border-radius:99px;font-size:16px;font-weight:700;color:var(--emerald);padding:9px 20px}
@@ -178,8 +179,11 @@
 
   .js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out);transition-delay:var(--d,0s)}
   .js .rv.in{opacity:1;transform:none}
-  .js .about img.rv{opacity:1;clip-path:inset(0 0 100% 0);transform:scale(1.04);transition:clip-path .9s var(--ease-in-out),transform .9s var(--ease-in-out)}
-  .js .about img.rv.in{clip-path:inset(0 0 0 0);transform:none}
+  .js .about-media.rv{opacity:1;transform:none}
+  .js .about-media.rv::after{content:"";position:absolute;inset:0;background:var(--ivory);transform:translateY(0);transition:transform .9s var(--ease-in-out);pointer-events:none}
+  .js .about-media.rv.in::after{transform:translateY(-101%)}
+  .js .about-media.rv img{transform:scale(1.04);transition:transform 1.1s var(--ease-out)}
+  .js .about-media.rv.in img{transform:none}
 
   @media(hover:hover) and (pointer:fine){
     .hero .btn,.contact .btn{position:relative;overflow:hidden;isolation:isolate}
@@ -190,7 +194,9 @@
     html{scroll-behavior:auto}
     *{transition:none!important}
     .hero .logo,.hero h1,.hero p.tag,.hero p.sub,.hero .btn,.hero::before,header{animation:none!important}
-    .js .rv,.js .about img.rv{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
+    .js .rv,.js .about-media.rv{opacity:1!important;transform:none!important;transition:none!important}
+    .js .about-media.rv::after{display:none}
+    .js .about-media.rv img{transform:none!important}
   }
 </style>
 </head>
@@ -228,7 +234,7 @@
         <span>خدمة المستثمرين بالخارج</span>
       </div>
     </div>
-    <img class="rv" src="arch.jpg" alt="عمارة حديثة" width="900" height="1350" loading="lazy">
+    <div class="about-media rv"><img src="arch.jpg" alt="عمارة حديثة" width="900" height="1350" loading="lazy"></div>
   </div>
 </section>
 
