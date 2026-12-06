@@ -165,6 +165,12 @@
   .contact .social a{color:var(--emerald);border-color:#D8CFBF}
   @media(max-width:520px){footer .foot-contact{flex-direction:column;gap:6px}footer .dot{display:none}}
 
+  /* ===== Stacked slide-over sections ===== */
+  .about,.contact{background:var(--ivory)}
+  .stacked .stack{position:sticky;top:var(--stick,0px);border-radius:28px 28px 0 0;box-shadow:0 -1px 0 rgba(14,59,51,.10),0 -10px 26px rgba(10,44,38,.07)}
+  .stacked .hero.stack{border-radius:0;box-shadow:none}
+  .stacked footer{position:relative;z-index:2}
+
   /* ===== Motion ===== */
   @keyframes logoIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
   @keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
@@ -197,8 +203,11 @@
     .js .rv,.js .about-media.rv{opacity:1!important;transform:none!important;transition:none!important}
     .js .about-media.rv::after{display:none}
     .js .about-media.rv img{transform:none!important}
+    .stacked .stack{position:static;border-radius:0;box-shadow:none}
+    .stacked footer{position:static}
   }
 </style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('stacked');</script>
 </head>
 <body>
 
@@ -215,7 +224,7 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="hero stack">
   <div class="wrap">
     <img class="logo" src="logo-ivory.svg" alt="شعار آل ناصر العقارية">
     <h1>عقارك في مصر… وأنت في مكانك</h1>
@@ -225,7 +234,7 @@
   </div>
 </section>
 
-<section class="about" id="about">
+<section class="about stack" id="about">
   <div class="wrap grid">
     <div>
       <h2 class="rv">طريقة واضحة لتملّك العقار وإدارته</h2>
@@ -238,7 +247,7 @@
   </div>
 </section>
 
-<section class="services" id="services">
+<section class="services stack" id="services">
   <div class="wrap">
     <h2 class="rv">أربع خطوات، طريق واحد واضح</h2>
     <p class="lead rv">نقدّم لك طريقة واضحة لتملّك العقار وإدارته، من أول الفكرة حتى العائد.</p>
@@ -251,7 +260,7 @@
   </div>
 </section>
 
-<section class="included" id="included">
+<section class="included stack" id="included">
   <div class="wrap">
     <div class="head">
       <h2 class="rv">خدماتنا مع كل وحدة</h2>
@@ -268,7 +277,7 @@
   </div>
 </section>
 
-<section class="contact" id="contact">
+<section class="contact stack" id="contact">
   <div class="wrap">
     <div class="box rv">
       <span class="kicker rv">تواصل معنا</span>
@@ -326,17 +335,37 @@
 </script>
 <script>
 (function(){
+  var secs=[].slice.call(document.querySelectorAll('.stack'));
+  if(!secs.length||!document.documentElement.classList.contains('stacked'))return;
+  function measure(){
+    var vh=window.innerHeight,hs=secs.map(function(s){return s.offsetHeight});
+    for(var i=0;i<secs.length;i++){secs[i].style.setProperty('--stick',Math.min(0,vh-hs[i])+'px')}
+  }
+  var raf=0;
+  function queue(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;measure()})}
+  addEventListener('resize',queue,{passive:true});
+  addEventListener('orientationchange',queue,{passive:true});
+  addEventListener('load',queue);
+  if('ResizeObserver' in window){var ro=new ResizeObserver(queue);secs.forEach(function(s){ro.observe(s)})}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(queue);
+  measure();
+})();
+</script>
+<script>
+(function(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var hero=document.querySelector('.hero'),wrap=hero&&hero.querySelector('.wrap');
   if(!wrap)return;
-  var ticking=false;
+  var hh=hero.offsetHeight||1,ticking=false;
   function upd(){
     ticking=false;
-    var h=hero.offsetHeight||1,p=Math.min(1,Math.max(0,scrollY/h));
-    wrap.style.transform='translate3d(0,'+(-p*64).toFixed(1)+'px,0)';
-    wrap.style.opacity=(1-p*0.85).toFixed(3);
+    var p=Math.min(1,Math.max(0,scrollY/hh));
+    wrap.style.transform='translate3d(0,'+(-p*32).toFixed(1)+'px,0)';
   }
-  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(upd)}}
+  addEventListener('scroll',req,{passive:true});
+  addEventListener('resize',function(){hh=hero.offsetHeight||1;req()},{passive:true});
+  upd();
 })();
 </script>
 </body>
