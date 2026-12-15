@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آل ناصر العقارية | عقارك في مصر… وأنت في مكانك</title>
-<meta name="description" content="آل ناصر العقارية للاستثمار العقاري. بحث · تقييم · إدارة · عائد. عقارك في مصر… وأنت في مكانك.">
+<title>آل ناصر العقارية | في صفّ المشتري</title>
+<meta name="description" content="آل ناصر العقارية | في صفّ المشتري. وكالة عقارية تمثّل المشتري وترعى مصالحه في السوق العقاري المصري.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="آل ناصر العقارية">
-<meta property="og:title" content="آل ناصر العقارية | عقارك في مصر… وأنت في مكانك">
-<meta property="og:description" content="آل ناصر العقارية للاستثمار العقاري. بحث · تقييم · إدارة · عائد. عقارك في مصر… وأنت في مكانك.">
+<meta property="og:title" content="آل ناصر العقارية | في صفّ المشتري">
+<meta property="og:description" content="آل ناصر العقارية | في صفّ المشتري. وكالة عقارية تمثّل المشتري وترعى مصالحه في السوق العقاري المصري.">
 <meta property="og:url" content="https://alnasserrealestate.com/">
 <meta property="og:image" content="https://alnasserrealestate.com/1-og-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ar_EG">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="آل ناصر العقارية | عقارك في مصر… وأنت في مكانك">
-<meta name="twitter:description" content="آل ناصر العقارية للاستثمار العقاري. بحث · تقييم · إدارة · عائد. عقارك في مصر… وأنت في مكانك.">
+<meta name="twitter:title" content="آل ناصر العقارية | في صفّ المشتري">
+<meta name="twitter:description" content="آل ناصر العقارية | في صفّ المشتري. وكالة عقارية تمثّل المشتري وترعى مصالحه في السوق العقاري المصري.">
 <meta name="twitter:image" content="https://alnasserrealestate.com/1-og-preview.jpg">
 <meta name="theme-color" content="#0E3B33">
 <link rel="icon" type="image/svg+xml" href="logo-emerald.svg">
@@ -266,6 +266,35 @@
     .progress{display:none}
     .about,.places,.contact,.included{position:relative!important}
   }
+
+  /* ===== Brand narrative sections (added 15 Dec 2026) ===== */
+  .vision{background:linear-gradient(180deg,#FAF7F1 0%,#F4EEE3 100%)}
+  .vision h2::before,.pillars h2::before,.philosophy h2::before{content:"";display:block;width:36px;height:2px;background:var(--bronze);margin-bottom:var(--s-24)}
+  .vision .inner,.mission .inner,.philosophy .inner{max-width:860px}
+  .about .grid p{margin-top:var(--s-16)}
+  .vision p{margin-top:var(--s-16);font-size:20px;line-height:1.9;color:var(--ink-soft)}
+  .mission .lead{max-width:none}
+  .mission p{margin-top:var(--s-16);font-size:19px;line-height:1.9;color:var(--on-dark)}
+  .mission .quote{margin-top:var(--s-48);padding-top:var(--s-32);border-top:1px solid var(--line-dark);font-family:'Amiri',serif;font-size:clamp(26px,3.4vw,40px);line-height:1.6;color:var(--ivory)}
+  .pillars{background:var(--ivory)}
+  .pillars .head{max-width:760px;margin-bottom:var(--s-64)}
+  .pillars .head p{margin-top:var(--s-16);color:var(--ink-soft);font-size:20px}
+  .pillar{display:grid;grid-template-columns:112px 1fr;gap:var(--s-32);padding:var(--s-64) 0;border-top:1px solid var(--line-light)}
+  .pillar:last-child{padding-bottom:0}
+  .pnum{font-family:'Amiri',serif;font-size:clamp(40px,5vw,64px);line-height:1;color:var(--bronze)}
+  .pbody{max-width:760px}
+  .pbody h3{font-size:clamp(22px,2.6vw,30px);font-weight:900;line-height:1.5;color:var(--emerald);text-wrap:balance}
+  .pbody p{margin-top:var(--s-16);color:var(--ink-soft);font-size:18px;line-height:1.9}
+  .post{margin-top:var(--s-24);display:grid;grid-template-columns:1fr;gap:0;list-style:none;direction:rtl}
+  .post li{display:flex;gap:var(--s-16);align-items:flex-start;padding:var(--s-16) 0;border-bottom:1px solid var(--line-light);font-size:17px;color:var(--ink)}
+  .post li:last-child{border-bottom:0}
+  .post .n{flex:0 0 auto;color:var(--bronze);font-weight:900;font-size:14px;padding-top:6px}
+  .philosophy{background:var(--emerald-deep);color:var(--ivory)}
+  .philosophy h2{color:var(--ivory)}
+  .philosophy p{margin-top:var(--s-16);color:var(--on-dark);font-size:19px;line-height:1.95}
+  .philosophy .statement{margin-top:var(--s-48);padding-top:var(--s-32);border-top:1px solid var(--line-dark);font-family:'Amiri',serif;font-size:clamp(24px,3.2vw,36px);line-height:1.65;color:var(--ivory)}
+  @media(max-width:860px){.pillar{grid-template-columns:1fr;gap:var(--s-8);padding:var(--s-48) 0}.vision p{font-size:19px}}
+  @media(max-width:520px){.vision p,.philosophy p,.mission p{font-size:18px}.pillars .head p{font-size:18px}}
 </style>
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('stacked');</script>
 </head>
@@ -278,7 +307,8 @@
     </a>
     <nav class="links">
       <a href="#about">من نحن</a>
-      <a href="#services">خدماتنا</a>
+      <a href="#pillars">حُسن الشراء</a>
+      <a href="#included">خدماتنا</a>
       <a class="cta" href="#contact">تواصل معنا</a>
     </nav>
   </div>
@@ -288,9 +318,8 @@
 <section class="hero stack">
   <div class="wrap">
     <div class="logo-mask"><img class="logo" src="logo-ivory.svg" alt="شعار آل ناصر العقارية"></div>
-    <h1>عقارك في مصر… وأنت في مكانك</h1>
-    <p class="tag">بحث · تقييم · إدارة · عائد</p>
-    <p class="sub">آل ناصر العقارية للاستثمار العقاري، تخدم المستثمرين من الخليج وخارج مصر في السوق العقاري المصري.</p>
+    <h1>في صفّ المشتري</h1>
+    <p class="sub">وكالة عقارية تقف في صفّ المشتري: تمثّله، وتفاوض من أجله، وترعاه من أول لقاء إلى ما بعد التملّك.</p>
     <a class="btn" href="#about">تعرّف علينا</a>
   </div>
 </section>
@@ -298,8 +327,11 @@
 <section class="about stack" id="about">
   <div class="wrap grid">
     <div>
-      <h2 class="rv">طريقة واضحة لتملّك العقار وإدارته</h2>
-      <p class="lead rv">آل ناصر العقارية للاستثمار العقاري تعمل في السوق العقاري المصري، وتخدم المستثمرين من الخليج وخارج مصر. نعمل وفق أربع خطوات واضحة: نبحث عن الفرصة المناسبة، ونقيّم العقار بدقة، ونتولى إدارته، ونضع أمامك العائد.</p>
+      <h2 class="rv">من نحن؟</h2>
+      <p class="lead rv">وُلدت «آل ناصر العقارية» من إيمانٍ راسخ بأن السوق العقاري المصري، على اتساعه وتنوّع فرصه، لا يزال يفتقر إلى قدرٍ كافٍ من التوازن بين مصالح البائع والمشتري.</p>
+<p class="rv">ففي الوقت الذي تُكرّس فيه غالبية شركات التسويق العقاري خبراتها ومواردها لبيع عقارات عملائها في أسرع وقت وبأعلى سعر ممكن، يظل هناك سؤال جوهري يستحق أن يُطرح.</p>
+<p class="rv">مَن يُكرّس القدر نفسه من الخبرة والجهد والاهتمام ليضمن للمشتري أن يُحسن الشراء؟</p>
+<p class="rv">من هنا، وجدنا في آل ناصر العقارية رسالتنا الحقيقية، وحدّدنا المساحة التي اخترنا أن نشغلها في السوق العقاري المصري، وهي تمثيل المشتري، ورعاية مصالحه، وتسخير خبراتنا وإمكاناتنا لخدمته ومساعدته على اتخاذ القرار العقاري الذي يحقق أهدافه ويحفظ مصالحه على المدى البعيد.</p>
       <div class="badge-row rv">
         <a href="#included">خدمة المستثمرين بالخارج<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
       </div>
@@ -308,16 +340,93 @@
   </div>
 </section>
 
-<section class="services stack" id="services">
+<section class="vision stack" id="vision">
+  <div class="wrap inner">
+    <h2 class="rv">رؤيتنا</h2>
+    <p class="rv">أن نُسهم في إعادة التوازن إلى السوق العقاري المصري، من خلال ترسيخ مفهوم الوكالة العقارية لصالح المشتري، وإرساء نموذج مهني يرتكز على النزاهة والشفافية والموضوعية، ويمنح المشتري ما يستحقه من تمثيل واهتمام ورعاية.</p>
+<p class="rv">فنحن نؤمن بأن ازدهار السوق العقاري واستدامة نموّه مرهونان بقدرته على خدمة طرفي المعاملة العقارية بالقدر نفسه من الكفاءة والأمانة والاحترافية.</p>
+  </div>
+</section>
+
+<section class="services mission stack" id="mission">
+  <div class="wrap inner">
+    <h2 class="rv">رسالتنا</h2>
+    <p class="rv">أن نكون الوكيل العقاري والمستشار الموثوق لكل من يتطلع إلى امتلاك عقار في مصر، وأن نضع مصلحة عملائنا في صدارة كل قرار نتخذه، وكل مشورة نقدمها، وكل خطوة نخطوها نيابةً عنهم.</p>
+<p class="rv">وأن نوفر لهم تجربة عقارية متكاملة، تحيطها الراحة والطمأنينة، تبدأ منذ اللقاء الأول، وتمتد إلى ما بعد التملّك، وصولًا إلى تحقيق الغاية التي من أجلها اتخذوا قرار الشراء.</p>
+    <p class="quote rv">وغايتنا الأولى والأسمى أن نُحسن الشراء لعملائنا.</p>
+  </div>
+</section>
+
+<section class="pillars stack" id="pillars">
   <div class="wrap">
-    <h2 class="rv">أربع خطوات، طريق واحد واضح</h2>
-    <p class="lead rv">نقدّم لك طريقة واضحة لتملّك العقار وإدارته، من أول الفكرة حتى العائد.</p>
-    <div class="steps">
-      <div class="step rv"><span class="num">01</span><b>بحث</b><p>نختار الفرص العقارية المناسبة لهدفك.</p></div>
-      <div class="step rv"><span class="num">02</span><b>تقييم</b><p>نقيّم العقار والسعر والعائد المتوقع قبل القرار.</p></div>
-      <div class="step rv"><span class="num">03</span><b>إدارة</b><p>نتولى إدارة العقار بعد التملّك.</p></div>
-      <div class="step rv"><span class="num">04</span><b>عائد</b><p>نتابع العائد ونعرضه عليك بوضوح.</p></div>
+    <div class="head">
+      <h2 class="rv">ماذا يعني لنا حُسن الشراء؟</h2>
+      <p class="rv">خمسة التزامات نعمل بها قبل أي قرار شراء، وبعده.</p>
     </div>
+    <article class="pillar">
+      <div class="pnum rv">01</div>
+      <div class="pbody">
+        <h3 class="rv">أن نفهم الإنسان قبل أن نبحث له عن العقار</h3>
+        <p class="rv">نُدرك أن لكل عميل دوافعه الخاصة، وأن وراء كل قرار شراء عقاري غايةً تختلف باختلاف صاحبه وظروفه وتطلعاته.</p>
+<p class="rv">فمن عملائنا من يبحث عن منزل يستقر فيه مع أسرته، ومنهم من يتطلع إلى امتلاك مسكن سياحي يقضي فيه أجمل أوقاته وإجازاته، ومنهم من يسعى إلى بناء مصدر دخل مستدام من العوائد الإيجارية، ومنهم من يترقّب الفرص العقارية الواعدة بهدف الشراء وإعادة البيع وتحقيق أرباح رأسمالية على المدى القصير أو المتوسط.</p>
+<p class="rv">وما يُمثّل فرصة مثالية لأحدهم قد لا يتناسب مع أهداف الآخر.</p>
+<p class="rv">لذلك، نُخصّص للقاء الأول مع عملائنا ما يستحقه من وقت واهتمام، نستمع إليهم، ونتعمّق في فهم احتياجاتهم الحقيقية، وندرس أهدافهم وإمكاناتهم المالية وأولوياتهم وتطلعاتهم المستقبلية، قبل أن نشرع في البحث عن أي عقار أو تقديم أي توصية.</p>
+<p class="rv">فنحن نؤمن بأن جودة القرار العقاري تبدأ من جودة فهمنا لصاحبه.</p>
+<p class="rv">ونرى في عملائنا شركاء في النجاح، ونطمح إلى أن تجمعنا بهم علاقات إنسانية ومهنية تمتد مدى الحياة، يسودها صدق المشورة، ومودّة الأصدقاء، وحرص الأخ على أخيه.</p>
+
+      </div>
+    </article>
+    <article class="pillar">
+      <div class="pnum rv">02</div>
+      <div class="pbody">
+        <h3 class="rv">أن نختار التوقيت الذي يخدم مصلحة العميل</h3>
+        <p class="rv">نؤمن بأن التوقيت عنصر أساسي في نجاح أي قرار عقاري، وأن التسرّع في الشراء قد يُفقد العميل فرصة أفضل، تمامًا كما قد يُفوّت عليه الانتظار غير المدروس فرصة استثنائية.</p>
+<p class="rv">لذلك، نحرص على دراسة ظروف السوق، ومتابعة تحرّكاته، وتحليل الفرص المتاحة، وموازنتها مع أهداف العميل وظروفه وإمكاناته.</p>
+<p class="rv">ونمتلك من المسؤولية المهنية ما يدفعنا إلى أن ننصح عملاءنا بالانتظار متى كان الانتظار في مصلحتهم، وأن نوصيهم بالشراء حين تتوافر الفرصة التي تستحق اتخاذ القرار.</p>
+<p class="rv">فنجاحنا يُقاس بمدى صواب توقيت الشراء، لا بسرعة إتمام الصفقة.</p>
+
+      </div>
+    </article>
+    <article class="pillar">
+      <div class="pnum rv">03</div>
+      <div class="pbody">
+        <h3 class="rv">أن نشتري بالقيمة العادلة</h3>
+        <p class="rv">ندرك أن السعر المطلوب في العقار لا يعكس بالضرورة قيمته الحقيقية، وأن الفارق بينهما قد يكون هو الفارق بين استثمار ناجح وقرار مُكلف.</p>
+<p class="rv">ومن هنا، نعتمد على تقييم عقاري احترافي ومسؤول، يستند إلى دراسة السوق، وتحليل الأسعار المقارنة، وخصائص العقار وموقعه، وإمكانات نمو قيمته المستقبلية، والعوائد المتوقعة منه.</p>
+<p class="rv">ونتولى التفاوض بما يخدم مصالح عملائنا، سعيًا إلى إتمام عملية الشراء بأفضل الشروط الممكنة، وبسعر عادل يتناسب مع القيمة الحقيقية للعقار، ويعزّز فرص تحقيق أعلى عائد استثماري ممكن في ضوء أهداف العميل ومستوى المخاطر الملائم له.</p>
+
+      </div>
+    </article>
+    <article class="pillar">
+      <div class="pnum rv">04</div>
+      <div class="pbody">
+        <h3 class="rv">أن نصون حقوق العميل ونحمي مستقبل استثماره</h3>
+        <p class="rv">نضع السلامة القانونية للعقار في مقدمة أولوياتنا، إيمانًا منا بأن جاذبية الفرصة العقارية، مهما بلغت، لا تكتمل دون الاطمئنان إلى سلامة موقفها القانوني.</p>
+<p class="rv">لذلك، وقبل الشروع في إتمام أي صفقة، نعمل على إجراء فحص قانوني شامل ودقيق للمستندات والعقود وسندات الملكية، والتحقق من الوضع القانوني للعقار، وما قد يرتبط به من حقوق أو التزامات أو نزاعات محتملة.</p>
+<p class="rv">ويتولى هذه المهمة فريق مختص يتمتع بخبرة واسعة ودراية عميقة بالبيئة القانونية والتشريعية المنظمة للعقارات والاستثمار العقاري في مصر.</p>
+<p class="rv">وغايتنا من ذلك صون حقوق عملائنا، والحدّ من المخاطر القانونية الحالية والمستقبلية، وتجنيبهم ما قد ينشأ من نزاعات أو تعقيدات تعكّر صفو إقامتهم، أو تُفسد تجربتهم السياحية، أو تُهدّد استقرار استثماراتهم على أرض مصر.</p>
+
+      </div>
+    </article>
+    <article class="pillar">
+      <div class="pnum rv">05</div>
+      <div class="pbody">
+        <h3 class="rv">أن نرافق العميل إلى ما بعد التملّك</h3>
+        <p class="rv">في آل ناصر العقارية، نعتبر إتمام عملية الشراء بدايةً لمرحلة جديدة من مسؤوليتنا تجاه عملائنا.</p>
+<p class="rv">فالغاية التي اشترى العميل العقار من أجلها تبدأ، في كثير من الأحيان، بعد حصوله على مفاتيحه.</p>
+<p class="rv">ومن هذا المنطلق، نقدّم منظومة متكاملة من خدمات ما بعد الشراء، تشمل بحسب احتياجات العميل وأهدافه</p>
+<p class="rv">وسواء كان عميلنا مقيمًا في مصر أو خارجها، فإننا نحرص على أن يجد فينا دائمًا من يرعى مصالحه، ويتابع شؤون عقاره، ويساعده على تحقيق الأهداف التي دفعته إلى امتلاكه.</p>
+        <ul class="post">
+          <li><span class="n">١</span><span>أعمال التشطيب والتجهيز والتصميم الداخلي.</span></li>
+          <li><span class="n">٢</span><span>التأثيث والفرش وتجهيز العقار للإقامة.</span></li>
+          <li><span class="n">٣</span><span>تركيب أنظمة المراقبة والحماية.</span></li>
+          <li><span class="n">٤</span><span>توفير خدمات الحراسة والأمن.</span></li>
+          <li><span class="n">٥</span><span>إدارة الأملاك والإشراف على العقارات.</span></li>
+          <li><span class="n">٦</span><span>تأجير الوحدات وإدارة عوائدها الإيجارية.</span></li>
+          <li><span class="n">٧</span><span>إعادة البيع ودراسة التوقيت والفرص المناسبة للتخارج الاستثماري.</span></li>
+        </ul>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -348,6 +457,17 @@
       <figure class="place rv"><div class="place-media"><img src="place-north-coast.webp" alt="شاطئ على الساحل الشمالي" width="600" height="750" loading="lazy" decoding="async"></div><figcaption>الساحل الشمالي</figcaption></figure>
       <figure class="place rv"><div class="place-media"><img src="place-red-sea.webp" alt="مبانٍ بيضاء ونخيل على البحر الأحمر" width="600" height="750" loading="lazy" decoding="async"></div><figcaption>البحر الأحمر</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<section class="philosophy stack" id="philosophy">
+  <div class="wrap inner">
+    <h2 class="rv">جوهر فلسفتنا</h2>
+    <p class="rv">لأن شراء العقار أحد أهم القرارات المالية والإنسانية التي يتخذها المرء في حياته، فإننا نتعامل مع هذا القرار بقدر ما يحمله من مسؤولية.</p>
+<p class="rv">فالعقار قد يكون ثمرة سنواتٍ من العمل والادخار، أو بيتًا يحتضن خصوصية أسرة وذكرياتها، أو ملاذًا للراحة والاستجمام، أو استثمارًا يُبنى عليه مستقبل أجيال.</p>
+<p class="rv">ولهذا، نؤمن بأن من حق المشتري أن يجد إلى جانبه من يفهم احتياجاته، ويُخلص له المشورة، ويفاوض من أجله، ويصون حقوقه، ويظل حاضرًا عندما يحتاج إليه.</p>
+<p class="rv">وتلك هي المساحة التي تأسست آل ناصر العقارية من أجلها، والتي نكرّس لها خبراتنا وإمكاناتنا، ونستمد منها هويتنا وقيمتنا وسبب وجودنا.</p>
+    <p class="statement rv">أن نخدم المشتري بنزاهة واحترافية، وأن نوفّر له كل سبل الراحة والأمان والطمأنينة، منذ اللقاء الأول، وطوال رحلته العقارية معنا.</p>
   </div>
 </section>
 
