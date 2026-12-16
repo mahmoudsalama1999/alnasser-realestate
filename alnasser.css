@@ -61,8 +61,8 @@ h3{font-size:23px}
 .bar{display:flex;align-items:center;justify-content:space-between;min-height:var(--nav-h);gap:18px}
 .brand{display:block;flex-shrink:0}
 .brand img{width:86px}
-nav{display:flex;align-items:center;gap:clamp(20px,2.7vw,45px)}
-nav a{font-size:17px;line-height:1.6;padding-block:10px;position:relative}
+nav{display:flex;align-items:center;gap:clamp(15px,2.2vw,40px)}
+nav a{white-space:nowrap;font-size:17px;line-height:1.6;padding-block:10px;position:relative}
 nav a::after{content:"";position:absolute;inset:auto 0 3px;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .22s}
 nav a:hover::after,nav a:focus-visible::after,nav a[aria-current]::after{transform:scaleX(1)}
 .header-link{background:transparent;border:1px solid #cc986d;font-size:17px;padding:7px 22px;min-height:45px}
@@ -76,7 +76,7 @@ nav a:hover::after,nav a:focus-visible::after,nav a[aria-current]::after{transfo
 .intro{width:47%}
 .hero .eyebrow{font-size:19px;margin-bottom:19px}
 h1{font-size:clamp(52px,5.35vw,82px);font-weight:600;line-height:1.35;white-space:nowrap}
-.lead{margin:23px 0 32px;font-size:clamp(19px,1.48vw,23px);line-height:1.88;color:#ebf1eb;max-width:485px;text-wrap:pretty}
+.lead{margin:23px 0 32px;font-size:clamp(21px,1.65vw,26px);line-height:1.88;color:#ebf1eb;text-wrap:balance}
 .scenes{position:absolute;left:0;top:32px;bottom:0;width:48.65%;border-radius:0 min(28vw,475px) 0 0}
 .scenes::before{content:"";position:absolute;inset:-12px -12px 0 0;border:1px solid #d29969;border-left:0;border-bottom:0;border-radius:0 min(calc(28vw + 12px),487px) 0 0}
 .view{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--deep)}
@@ -92,11 +92,10 @@ h1{font-size:clamp(52px,5.35vw,82px);font-weight:600;line-height:1.35;white-spac
 .counter{font:400 14px/1.5 Arial,sans-serif;letter-spacing:.06em;color:#d5dedb;white-space:nowrap}
 .counter b{color:#fff}
 
-/* Buyer journey and frequently asked questions */
+/* Layout and frequently asked questions */
 .block{padding-block:clamp(76px,7vw,118px)}
 .split{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(55px,7vw,122px)}
 .summary p:not(.eyebrow),.service-intro{margin-top:20px;color:var(--muted);font-size:19px;line-height:1.87;text-wrap:pretty}
-.summary p.question{color:var(--green);font-weight:600;margin-top:8px}
 .summary .text-link{margin-top:22px;border-bottom:1px solid var(--copper)}
 .folds details{border-top:1px solid var(--rule)}
 .folds details:last-child{border-bottom:1px solid var(--rule)}
@@ -106,10 +105,7 @@ summary::after{content:"";width:18px;height:18px;flex:none;margin-inline-start:a
 [open]>summary::after{background-size:100% 1.6px,0 0}
 .folds summary{font-size:clamp(19px,1.55vw,23px);padding-block:22px}
 .folds summary:hover{color:var(--clay)}
-.num{display:inline-block;flex:0 0 26px;font:400 16px/1.5 Arial,sans-serif;letter-spacing:.06em;color:var(--clay)}
 .folds p{padding:0 0 23px 28px;color:var(--muted);text-wrap:pretty}
-#pillars details :is(p,a){margin-inline-start:46px}
-.folds a{margin-bottom:20px}
 
 /* Portfolio and rental yield */
 #portfolio .split,.about .split,.contact .split{align-items:center}
@@ -143,11 +139,8 @@ input[aria-invalid]{border-color:#9b3826}
 .benefits svg{width:38px;height:38px;stroke-width:1.35;color:var(--clay)}
 .benefits h3{margin-block:18px 9px;font-size:clamp(20px,1.6vw,24px)}
 .benefits p{color:var(--muted);line-height:1.7}
-.about{background:var(--cream)}
 .about .split{grid-template-columns:1.15fr .85fr}
 .about h2{font-size:clamp(31px,2.7vw,43px)}
-.about h3{margin-top:24px;font-size:21px;color:var(--clay)}
-.about h3+p:not(.eyebrow){margin-top:5px}
 .portrait{position:relative;margin-inline-end:14px}
 .portrait img{width:100%;max-height:588px;object-fit:cover;object-position:50% 39%;position:relative}
 .portrait::before{content:"";position:absolute;inset:16px 16px -14px -14px;border:1px solid var(--copper)}
@@ -171,6 +164,8 @@ footer{background:var(--deep)}
 
 @media(max-width:1050px){
   :root{--side:5vw}
+  nav{gap:15px}
+  nav a{font-size:16px}
   .intro{width:48%}
   .split{gap:44px}
   .header-link{padding-inline:16px}
@@ -207,7 +202,7 @@ footer{background:var(--deep)}
   .split,.about .split{grid-template-columns:minmax(0,1fr);gap:36px}
   .summary p:not(.eyebrow),.service-intro{font-size:18px;margin-top:14px}
   .summary .text-link{margin-top:14px}
-  .about h2 br,#portfolio h2 br{display:none}
+  #portfolio h2 br{display:none}
   .portrait img{height:360px;object-position:50% 35%}
   .benefits{grid-template-columns:repeat(2,1fr);row-gap:28px}
   .benefits article:nth-child(n){padding-inline:24px 0;border-inline-start:1px solid var(--rule)}
@@ -230,7 +225,7 @@ footer{background:var(--deep)}
   .eyebrow,.hero .eyebrow{margin-bottom:12px;font-size:16px;gap:12px}
   .eyebrow::before{width:32px}
   h1{font-size:clamp(38px,10.7vw,60px)}
-  .lead{line-height:1.75;max-width:560px}
+  .lead{line-height:1.75;max-width:560px;font-size:clamp(17px,4.7vw,21px)}
   .hero .actions{gap:clamp(16px,6vw,32px);font-size:17px}
   .hero .btn{padding-inline:18px}
   .scenes{position:relative;top:0;bottom:auto;width:94%;margin-right:auto;aspect-ratio:1.46;max-height:375px;border-top-right-radius:40vw}
@@ -245,8 +240,6 @@ footer{background:var(--deep)}
   .split,.about .split{gap:28px}
   .folds summary{font-size:18px;padding-block:18px;gap:12px}
   summary::after{width:15px;height:15px}
-  .num{font-size:14px;flex-basis:22px}
-  #pillars details :is(p,a){margin-inline-start:0}
   .folds p{padding:0 0 20px}
   .portrait{margin-inline-end:10px}
   .portrait img{height:auto;aspect-ratio:1.14}
@@ -289,3 +282,72 @@ footer{background:var(--deep)}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* Long-form Arabic copy */
+.sheet:not(.hero,.dark,.warm,.about){background:var(--ivory)}
+.warm,.about{background:var(--cream)}
+.vision{background:var(--deep)}
+.ruled::before{content:"";display:block;width:54px;height:3px;background:var(--copper);margin-bottom:22px}
+.dark .ruled::before{background:var(--gold)}
+.copy{font-size:clamp(18px,1.43vw,21px);line-height:1.92;color:var(--muted);text-wrap:pretty}
+.copy>*+*{margin-top:1em}
+.copy h2{color:var(--ink)}
+.copy .pull{font-weight:600;color:var(--green);line-height:1.78;font-size:1.1em;border-inline-start:3px solid var(--copper);padding-inline-start:20px}
+.statement,.principle{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.45fr);gap:clamp(46px,6vw,98px)}
+.statement .copy{font-size:clamp(19px,1.56vw,22px)}
+.mission .pull{border-inline-start:0;padding:24px 0 0;border-top:1px solid var(--rule);font:500 clamp(22px,2vw,29px)/1.7 var(--heading);text-wrap:balance}
+.purchase .ruled{border-bottom:1px solid var(--rule);padding-bottom:32px;margin-bottom:48px}
+.principle-title h3{display:flex;gap:clamp(10px,1.1vw,18px);align-items:baseline;font-size:clamp(22px,1.98vw,32px);line-height:1.6}
+.chapter-num,.divider{font:400 1.1em/1.5 Arial,sans-serif;color:var(--clay)}
+.divider{font-weight:300;color:var(--copper)}
+.principle-title img{margin-top:32px;width:100%;aspect-ratio:1.38;object-fit:cover;object-position:50% 45%;border-top-right-radius:clamp(62px,7vw,130px)}
+#principle-04 .principle-title img{object-position:50% 19%}
+#principle-05 .principle-title img{aspect-ratio:1/1.1}
+.aftercare{list-style:none;padding:0;line-height:1.75}
+.aftercare li{border-top:1px solid var(--rule);padding:12px 24px 12px 0;position:relative}
+.aftercare li:last-child{border-bottom:1px solid var(--rule)}
+.aftercare li::before{content:"";position:absolute;right:2px;top:calc(12px + .72em);width:7px;height:7px;background:var(--copper);transform:rotate(45deg)}
+#agents-title{font-size:clamp(32px,2.9vw,44px)}
+@media(max-width:900px){
+  .statement,.principle{grid-template-columns:minmax(0,1fr);gap:24px}
+  .principle-title img,#principle-05 .principle-title img{aspect-ratio:2.5;max-height:280px;margin-top:19px;border-top-right-radius:70px}
+  .copy,.statement .copy{font-size:18px}
+  .ruled::before{width:40px;margin-bottom:15px}
+  .purchase .ruled{padding-bottom:22px;margin-bottom:24px}
+  #agents-title{font-size:clamp(27px,6.9vw,35px)}
+}
+@media(max-width:740px){
+  .copy,.statement .copy{font-size:17.5px;line-height:1.87}
+  .copy .pull{padding-inline-start:15px}
+  .mission .pull{padding-inline-start:0;font-size:21px}
+  .principle-title h3{font-size:21px}
+  .principle-title img,#principle-05 .principle-title img{aspect-ratio:2.1}
+  .statement,.principle{gap:19px}
+  .aftercare li{padding-inline-start:20px}
+}
+
+/* Each anchor stays in normal flow. Only its inner sheet sticks.
+   The spacer lets the following sheet slide over it without adding page length. */
+.progress{position:absolute;bottom:-1px;inset-inline:0;height:2px;background:var(--gold);transform-origin:right;transform:scaleX(0);pointer-events:none}
+@media screen and (prefers-reduced-motion:no-preference){
+  .stacked main{overflow:clip}
+  .stacked .turn{
+    --overlap:min(85vh, var(--sheet-height));
+    isolation:isolate;
+    margin-bottom:calc(-1 * var(--overlap));
+    pointer-events:none;
+  }
+  .stacked .turn::after{content:"";display:block;height:var(--overlap)}
+  .stacked .sheet{
+    pointer-events:auto;
+    position:sticky;
+    top:min(var(--nav-h),calc(100vh - var(--sheet-height)));
+    top:min(var(--nav-h),calc(100dvh - var(--sheet-height)));
+  }
+  .stacked .sheet:not(.hero),.stacked .contact{
+    border-radius:clamp(18px,2.1vw,30px) clamp(18px,2.1vw,30px) 0 0;
+    box-shadow:0 -1px 0 #0a2c2617,0 -12px 32px #061d1917;
+  }
+  .stacked .contact, .stacked footer{position:relative}
+}
+@media(prefers-reduced-motion:reduce){.progress{display:none}}

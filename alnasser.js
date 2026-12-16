@@ -31,17 +31,71 @@ function setupNavigation() {
   mobile.addEventListener('change', () => setOpen(false));
   document.body.classList.add('menu-ready');
 
-  if (!('IntersectionObserver' in window)) return;
+  // Keep the links on the outer, non-sticky anchors, including on reverse navigation.
   const links = [...nav.querySelectorAll('a'), document.querySelector('.header-link')];
-  const spy = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      const link = links.find(a => a.hash === '#' + entry.target.id);
-      if (!link) continue;
-      if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+  const anchors = links.map(a => byId(a.hash.slice(1)));
+  const progress = document.querySelector('.progress');
+  let previous = -1;
+  let frame;
+  function update() {
+    frame = null;
+    const end = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const at = Math.max(0, Math.min(1, scrollY / end));
+    const checkpoint = Math.max(110, innerHeight * .29);
+    let active = -1;
+    anchors.forEach((anchor,i) => {
+      if (anchor.getBoundingClientRect().top <= checkpoint) active = i;
+    });
+    if (at >= .999) active = links.length - 1;
+    if (active !== previous) {
+      if (previous !== -1) links[previous].removeAttribute('aria-current');
+      if (active !== -1) links[active].setAttribute('aria-current','location');
+      previous = active;
     }
-  }, {rootMargin:'-22% 0px -57% 0px'});
-  links.forEach(link => spy.observe(byId(link.hash.slice(1))));
+    progress.style.transform = 'scaleX(' + at + ')';
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, {passive:true});
+  window.addEventListener('resize', schedule);
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+  schedule();
+}
+
+// Pin short sections below the header. For taller ones, allow the reader to
+// reach the last line first. Re-measure for font changes and dynamic content.
+function setupSheets() {
+  if (!('ResizeObserver' in window) || !CSS.supports('position','sticky')) return;
+  const sheets = document.querySelectorAll('.turn > .sheet');
+  function size(sheet, height) {
+    sheet.parentElement.style.setProperty('--sheet-height', Math.ceil(height) + 'px');
+  }
+  const resize = new ResizeObserver(entries => {
+    for (const entry of entries) {
+      size(entry.target, entry.borderBoxSize?.[0]?.blockSize ?? entry.target.offsetHeight);
+    }
+  });
+  const heights = Array.from(sheets, sheet => sheet.offsetHeight);
+  sheets.forEach((sheet, i) => {
+    size(sheet, heights[i]);
+    resize.observe(sheet, {box:'border-box'});
+  });
+  document.body.classList.add('stacked');
+
+  // Back-tabbing into a covered sheet should bring that control back into view.
+  document.addEventListener('focusin', event => {
+    const field = event.target;
+    const turn = field.closest('.turn');
+    if (!turn || !field.matches(':focus-visible')) return;
+    const next = turn.nextElementSibling;
+    const bounds = field.getBoundingClientRect();
+    if (next && bounds.bottom > next.getBoundingClientRect().top) {
+      const sheet = field.closest('.sheet');
+      const within = bounds.top - sheet.getBoundingClientRect().top;
+      window.scrollBy({top:turn.getBoundingClientRect().top + within - innerHeight / 2, behavior:'instant'});
+    }
+  });
 }
 
 function setupGallery() {
@@ -149,3 +203,4 @@ setupNavigation();
 setupGallery();
 setupInquiry();
 setupCalculator();
+setupSheets();
