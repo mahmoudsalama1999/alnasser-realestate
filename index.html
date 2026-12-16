@@ -25,8 +25,8 @@
   <link rel="preload" href="fonts/ReemKufi.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="hero.webp" as="image" fetchpriority="high">
-  <link rel="stylesheet" href="alnasser.css?v=motion1">
-  <script src="alnasser.js?v=motion1" defer></script>
+  <link rel="stylesheet" href="alnasser.css?v=motion2">
+  <script src="alnasser.js?v=motion2" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -439,20 +439,23 @@
             <!-- Country outlines derived from Natural Earth via world-atlas (1:50m). -->
             <svg viewBox="0 0 720 464" aria-hidden="true"><path class="land" d="M298,220 291,215 291,213 299,219ZM400,410 401,410 401,408 403,410 403,413 401,411 398,411 396,407 397,406 397,404 399,405ZM600,360 541,369 523,379 512,394 509,402 503,405 500,405 495,398 486,399 471,397 463,395 443,395 438,397 428,393 424,396 425,398 423,400 422,405 423,411 416,418 414,410 408,401 406,394 395,385 385,367 382,358 375,343 362,332 355,329 345,317 342,309 343,305 340,297 342,285 341,281 329,256 318,246 311,244 304,232 305,229 303,222 298,214 295,211 294,205 290,204 285,193 264,161 254,159 252,161 259,132 281,136 290,129 295,121 309,118 313,111 320,107 299,85 339,74 343,71 367,75 402,94 454,136 509,140 513,150 529,150 536,164 536,168 545,173 543,174 548,180 551,181 563,191 560,191 561,194 564,199 563,204 561,204 565,214 569,219 571,226 579,237 588,237 586,242 591,244 592,248 611,273 662,280 664,279 673,294 660,338ZM292,212 291,212 292,209Z"/><path class="land" d="M585,237 579,237 577,235 575,219 580,206 585,203 591,208 591,211 590,216 592,227 589,235Z"/><path class="land" d="M525,126 524,127 522,122 524,118 527,123ZM529,150 513,150 509,140 491,138 498,128 503,118 507,116 513,116 520,118 523,127 519,126 514,131 521,132Z"/><path class="land" d="M297,294 189,294 190,291 188,290 184,294 60,294 60,136 54,114 58,108 60,101 57,89 62,82 68,85 78,82 105,88 111,91 117,92 119,94 130,95 141,100 149,98 159,91 164,90 168,86 178,84 171,87 180,86 182,83 190,86 198,84 203,89 198,85 195,90 200,91 202,94 206,92 204,90 212,95 223,92 224,94 233,93 244,89 258,129 255,134 248,162 244,167 235,161 225,149 223,140 214,129 211,119 209,120 207,126 212,133 213,142 218,150 231,164 231,171 237,180 239,192 251,213 264,240 270,247 276,251 271,252 270,255 270,262 274,273 278,278 285,280Z"/>
               <g class="routes">
-                <path pathLength="1" d="M137 180Q314 55 454 264"/>
-                <path pathLength="1" d="M137 180Q311 17 517 137"/>
-                <path pathLength="1" d="M137 180Q363 63 585 219"/>
+                <path pathLength="1" d="M137 180Q321 126 454 264"/>
+                <path pathLength="1" d="M137 180Q295 0 517 137"/>
+                <path pathLength="1" d="M137 180Q352 58 585 219"/>
               </g>
               <circle class="origin" cx="137" cy="180" r="6"/>
             </svg>
             <span class="egypt">مصر</span>
-            <button type="button" style="left:63%;top:57%" aria-pressed="true"><span>السعودية</span></button>
-            <button type="button" style="left:71.8%;top:29.5%" aria-pressed="false"><span>الكويت</span></button>
-            <button type="button" style="left:81.25%;top:47.2%" aria-pressed="false"><span>قطر</span></button>
+            <span class="pin" style="left:63.06%;top:56.90%"><span>السعودية</span></span>
+            <span class="pin above" style="left:71.81%;top:29.53%"><span>الكويت</span></span>
+            <span class="pin" style="left:81.25%;top:47.20%"><span>قطر</span></span>
+            <button type="button" class="replay" hidden aria-label="إعادة عرض المسارات الثلاثة من مصر إلى السعودية والكويت وقطر">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.2 6M4 4v6h6"/></svg>
+            </button>
           </div>
           <div class="destination">
             <span>خطة التوسّع</span>
-            <div aria-live="polite" id="territory">السعودية ضمن خطتنا لاختيار وكلاء يساعدونك في تنسيق المعاينات قبل السفر إلى مصر.</div>
+            <div id="territory">تشمل خطّتنا اختيار وكلاء في السعودية والكويت وقطر، لتسهيل التواصل معنا من بلدك وترتيب معايناتك في مصر ومتابعة شؤون عقارك بعد عودتك.</div>
             <a class="text-link" href="#contact">تواصل الآن مع فريقنا في مصر <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></a>
           </div>
         </div>

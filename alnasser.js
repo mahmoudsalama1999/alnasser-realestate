@@ -388,22 +388,17 @@ function opening() {
 
 function setupAtlas() {
   const atlas = document.querySelector('.atlas');
-  const routes = atlas.querySelectorAll('.routes path');
-  const buttons = atlas.querySelectorAll('button');
-  const descriptions = [
-    byId('territory').textContent,
-    'نخطّط لاختيار وكلاء في الكويت يناقشون معك أولوياتك وميزانيتك قبل بدء البحث عن عقار في مصر.',
-    'في قطر، نخطّط لأن يساعدك وكيلنا على متابعة شؤون عقارك مع فريقنا في مصر بعد عودتك.'
-  ];
-  function activate(i) {
-    buttons.forEach((button,j) => {
-      button.setAttribute('aria-pressed',i === j);
-      routes[j].classList.toggle('active',i === j);
-    });
-    byId('territory').textContent = descriptions[i];
-  }
-  buttons.forEach((button,i) => button.addEventListener('click',() => activate(i)));
-  activate(0);
+  const replay = atlas.querySelector('.replay');
+  const sync = () => { replay.hidden = reduce.matches; };
+  reduce.addEventListener('change',sync);
+  sync();
+  replay.addEventListener('click', () => {
+    if (reduce.matches) return;
+    // All normalized paths and destination halos share one start time.
+    atlas.classList.remove('seen');
+    void atlas.offsetWidth;
+    atlas.classList.add('seen');
+  });
 }
 function setupArt() {
   const gallery = document.querySelectorAll('.vignette');

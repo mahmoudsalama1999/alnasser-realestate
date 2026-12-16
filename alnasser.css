@@ -539,29 +539,29 @@ footer{background:var(--deep)}
 }
 
 
-/* Expansion destinations, with each label attached to an accessible button. */
+/* The three expansion routes share one animation and replay control. */
 .atlas{display:grid;grid-template-columns:1.6fr 1fr;direction:ltr;align-items:center;color:var(--ivory);border-top-right-radius:clamp(46px,7vw,114px);margin-top:42px;padding:14px 0}
 .geography{position:relative;aspect-ratio:720/464;direction:rtl}
-.geography svg{position:absolute;inset:0;width:100%;height:100%}
+.geography>svg{position:absolute;inset:0;width:100%;height:100%}
 .land{fill:#326153;stroke:#a3b6a3;stroke-width:1.2;stroke-linejoin:round}
 .land:nth-child(4){fill:#427060}
-.routes{fill:none;stroke:#d7ac81;stroke-width:1.8}
-.routes path{opacity:.7}
-.routes .active{stroke:#ffcc95;stroke-width:3;opacity:1}
-.atlas.seen .routes path{stroke-dasharray:1;animation:write 1.5s var(--ease) both}
-.atlas.seen .routes path:nth-child(2){animation-delay:.2s}
-.atlas.seen .routes path:nth-child(3){animation-delay:.4s}
-.atlas.seen .routes path.active{animation-name:highlight-route}
-@keyframes highlight-route{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.routes{fill:none;stroke:#ffcc95;stroke-width:3;stroke-linecap:round}
 .origin{stroke:#f9e3c7;stroke-width:2;fill:#bf6f36}
-.egypt,.geography button{position:absolute;transform:translate(-50%,-50%);font-weight:600;font-size:clamp(15px,1.35vw,21px);white-space:nowrap}
+.egypt,.pin{position:absolute;transform:translate(-50%,-50%);font-weight:600;font-size:clamp(15px,1.35vw,21px);white-space:nowrap}
 .egypt{top:46%;left:19%}
-.geography button{width:46px;height:46px;display:grid;place-items:center;border-radius:50%}
-.geography button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ivory);box-shadow:0 0 0 5px #f5daac44}
-.geography button span{position:absolute;top:calc(50% + 13px);border-radius:3px;padding:0 10px;line-height:1.8;background:var(--deep);border:1px solid #bb956aab;transition:background-color .32s,color .32s}
-.geography button:nth-of-type(2) span{top:auto;bottom:calc(50% + 13px)}
-.geography button:is(:hover,[aria-pressed=true]) span{color:var(--deep);background:#f2c696}
-.geography button[aria-pressed=true]::before{background:#ffc589;box-shadow:0 0 0 5px #d993545e,0 0 0 10px #d993542e}
+.pin{width:9px;height:9px;background:#ffc589;border-radius:50%;box-shadow:0 0 0 5px #d993545e,0 0 0 10px #d993542e}
+.pin span{position:absolute;top:calc(50% + 14px);left:50%;transform:translateX(-50%);border-radius:3px;padding:0 10px;line-height:1.8;background:#f2c696;color:var(--deep);border:1px solid #f9d7b0}
+.pin.above span{top:auto;bottom:calc(50% + 14px)}
+.replay{position:absolute;inset:0;display:flex;direction:ltr;align-items:flex-end;padding:0 0 12px 14px;touch-action:manipulation}
+.replay .icon{width:40px;height:40px;padding:9px;color:#ffcc95;border-radius:50%;border:1px solid #ffcc9570;transition:background .25s,color .25s}
+.replay:is(:hover,:focus-visible) .icon{background:#f2c696;color:var(--deep)}
+.replay:focus-visible{outline:none}
+.replay:focus-visible .icon{outline:2px solid var(--ivory);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  .atlas.seen .routes path{stroke-dasharray:1;animation:write 1.65s cubic-bezier(.35,.05,.22,1) both}
+  .atlas.seen .pin::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid #ffd4a3;animation:arrival 1.15s 1.4s 2 both}
+  @keyframes arrival{0%{opacity:0;transform:scale(.6)}20%{opacity:1}100%{opacity:0;transform:scale(2.25)}}
+}
 .destination{direction:rtl;padding:32px clamp(30px,5vw,70px) 32px 5px;line-height:1.87;font-size:clamp(17px,1.5vw,22px)}
 .destination>span{font:500 clamp(25px,2.1vw,34px) var(--heading);color:var(--gold)}
 #territory{margin:16px 0;min-height:5.6em}
@@ -574,7 +574,9 @@ footer{background:var(--deep)}
   #territory{min-height:auto;margin:10px 0}
 }
 @media(max-width:480px){
-  .geography button span{font-size:14px;padding-inline:6px}
+  .pin span{font-size:14px;padding-inline:6px}
+  .replay{padding:0 0 8px 9px}
+  .replay .icon{width:35px;height:35px;padding:8px}
   .destination{padding:19px}
   .destination .text-link{font-size:16px}
   .egypt{top:48%}
