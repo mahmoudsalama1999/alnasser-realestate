@@ -99,48 +99,64 @@ function setupSheets() {
 }
 
 function setupGallery() {
-  const scene = byId('scene'), view = scene.parentElement;
+  let scene = byId('scene');
+  const view = scene.parentElement;
+  const preview = scene.getAttribute('src');
   const places = [
-    [byId('place').textContent,scene.getAttribute('src'),scene.alt],
+    [byId('place').textContent,scene.dataset.full || preview,scene.alt],
     ['الإسكندرية','place-alexandria.webp','كورنيش الإسكندرية على البحر المتوسط'],
     ['الساحل الشمالي','place-north-coast.webp','شاطئ على الساحل الشمالي لمصر'],
     ['البحر الأحمر','place-red-sea.webp','أقواس بيضاء ونخيل على ساحل البحر الأحمر']
   ];
-  let current = 0, request = 0;
-  function change(step) {
-    current = (current + step + places.length) % places.length;
-    const [caption, url, alt] = places[current];
-    const token = ++request;
-    const photo = new Image();
+  let current = 0, target = 0, request = 0;
+
+  // Keep the embedded Cairo photograph visible until a larger image is ready.
+  // Swap the loaded node itself, so slow or failed requests never clear the view.
+  function load(index, step, token, remaining) {
+    const [caption, url, alt] = places[index];
+    const photo = new Image(1600,1066);
+    photo.alt = alt;
+    if (!step) photo.fetchPriority = 'high';
     photo.onload = () => {
       if (token !== request) return;
-      const animate = scene.animate && !reduce.matches;
+      current = target = index;
+      const animate = step && scene.animate && !reduce.matches;
       view.querySelector('.outgoing')?.remove();
-      if (animate) {
-        const old = scene.cloneNode(false);
-        old.removeAttribute('id');
-        old.className = 'outgoing';
-        old.alt = '';
-        scene.before(old);
-        setTimeout(() => old.remove(),780);
-      }
-      scene.src = url;
-      scene.alt = alt;
+      const old = scene;
+      old.removeAttribute('id');
+      old.alt = '';
+      old.className = 'outgoing';
+      photo.id = 'scene';
+      old.after(photo);
+      scene = photo;
       byId('place').textContent = caption;
-      byId('ordinal').textContent = String(current + 1).padStart(2, '0');
+      byId('ordinal').textContent = String(index + 1).padStart(2, '0');
       if (animate) {
+        setTimeout(() => old.remove(),780);
         scene.getAnimations().forEach(animation => animation.cancel());
         const initial = step > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
         scene.animate([{clipPath: initial,scale:'1.09'},{clipPath:'inset(0 0 0 0)',scale:'1'}],
           {duration:740,easing:'cubic-bezier(.22,.68,.2,1)'});
         byId('place').animate([{opacity:.3,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:440});
-      }
+      } else old.remove();
     };
     photo.onerror = () => {
-      if (token === request) current = places.findIndex(place => place[1] === scene.getAttribute('src'));
+      if (token !== request || !step) return;
+      if (index === 0 && photo.getAttribute('src') !== preview) {
+        photo.src = preview;
+        return;
+      }
+      const next = (index + step + places.length) % places.length;
+      if (remaining > 1 && next !== current) load(next,step,token,remaining-1);
+      else target = current;
     };
     photo.src = url;
   }
+  function change(step) {
+    target = (target + step + places.length) % places.length;
+    load(target,step,++request,places.length - 1);
+  }
+  if (scene.dataset.full) load(0,0,++request,1);
   byId('prev').addEventListener('click', () => change(-1));
   byId('next').addEventListener('click', () => change(1));
   document.querySelector('.controls').hidden = false;
