@@ -27,7 +27,8 @@
   <link rel="preload" href="hero.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="alnasser.css?v=consult3">
   <link rel="stylesheet" href="inspection.css?v=1">
-  <script src="inspection.js?v=1" defer></script>
+  <link rel="stylesheet" href="inspection-motion.css?v=2">
+  <script src="inspection.js?v=2" defer></script>
   <script src="alnasser.js?v=consult3" defer></script>
   <script type="application/ld+json">
   {
@@ -353,6 +354,192 @@
               <button type="button" class="ix-pin" aria-label="٤. تحليل العائد">04</button>
               <button type="button" class="ix-pin" aria-label="٥. التفاوض">05</button>
             </div>
+            <div id="mx-evidence" class="mx-screen" dir="rtl" hidden>
+              <svg width="0" height="0" class="mx-sprite" aria-hidden="true">
+                <defs>
+                  <pattern id="mx-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+                    <path d="M0 0V8" stroke="currentColor" stroke-width="2.5"/>
+                  </pattern>
+                  <pattern id="mx-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+                    <path d="M0 16V0H16" fill="none" stroke="#c6eddf" opacity=".19"/>
+                  </pattern>
+                  <g id="mx-plant" fill="none" stroke="#c1daca" stroke-width="1.5">
+                    <circle r="10"/><path d="M-4-9L6 7M-9-2L8 1M-5 9L7-7M1 9V-10"/>
+                  </g>
+                  <symbol id="mx-script" viewBox="0 0 150 50">
+                    <path d="M4 38Q50 16 58 18Q61 23 42 38C111-6 70 0 66 30Q66 40 80 20Q75 34 108 18Q112 23 103 27Q107 26 111 30L144 11M13 44L127 31" fill="none" stroke="currentColor" stroke-width="2" pathLength="1"/>
+                  </symbol>
+                  <symbol id="mx-seal" viewBox="0 0 100 100">
+                    <g fill="none" stroke="currentColor">
+                      <circle cx="50" cy="50" r="46" stroke-width="3" stroke-dasharray="1.8 2.4"/>
+                      <circle cx="50" cy="50" r="42" stroke-width="1.2"/>
+                      <circle cx="50" cy="50" r="36" stroke-width="3" stroke-dasharray="1 4"/>
+                      <path d="M25 68H75M32 63V44L41 40V63M45 63V34L56 26V63M60 63V39L68 44V63" stroke-width="3"/>
+                    </g>
+                  </symbol>
+                  <symbol id="mx-house" viewBox="0 0 210 125">
+                    <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+                      <path d="M3 112H207M16 117H191M23 112V62H180V112M18 62V54H184V62M31 54V13H169V54M24 13V5H175V13M39 54V22H96V54M58 22V54M78 22V54M114 54V19H156V54M128 19V54M143 19V54M26 39H106V54M37 112V72H109V112M55 72V112M73 72V112M91 72V112M127 112V73H151V112M134 91V95M160 74V110M166 74V110M172 74V110"/>
+                      <path d="M9 109V74M9 65Q0 73 1 91Q2 99 9 102Q22 99 16 78ZM194 111V69M194 56Q176 93 194 94Q209 94 194 56Z" stroke-width="2"/>
+                    </g>
+                  </symbol>
+                </defs>
+              </svg>
+              <div class="mx-scene mx-title" role="group" aria-label="ملف الملكية والمخطط" hidden>
+                <div class="mx-folder" aria-hidden="true"></div>
+                <button type="button" class="mx-paper mx-deed" aria-expanded="false" aria-label="سند الملكية، افتح تفاصيل المراجعة">
+                  <span class="mx-letterhead">آل ناصر العقارية <span>٠١</span></span>
+                  <strong>سند الملكية</strong>
+                  <span class="mx-rows"></span><span class="mx-rows"></span>
+                  <span class="mx-more">نراجع تسلسل الملكية، ونطابق بيانات العقار واسم المالك وحقّ البائع في التصرّف.</span>
+                  <svg aria-hidden="true"><use href="#mx-seal"/></svg>
+                  <svg aria-hidden="true"><use href="#mx-script"/></svg>
+                  <span class="mx-close">طيّ المستند ×</span>
+                </button>
+                <button type="button" class="mx-paper mx-permit" aria-expanded="false" aria-label="رخصة البناء، افتح تفاصيل المراجعة">
+                  <span class="mx-letterhead">آل ناصر العقارية <span>٠٢</span></span>
+                  <strong>رخصة البناء</strong>
+                  <svg class="mx-facade" aria-hidden="true"><use href="#mx-house"/></svg>
+                  <span class="mx-more">نقارن حدود المبنى والطوابق المرخّصة بالمعاينة، ونطلب مستندات أي إضافة.</span>
+                  <svg aria-hidden="true"><use href="#mx-seal"/></svg>
+                  <svg aria-hidden="true"><use href="#mx-script"/></svg>
+                  <span class="mx-close">طيّ المستند ×</span>
+                </button>
+                <div class="mx-blueprint">
+                  <svg class="mx-drawing" viewBox="0 0 506 250" fill="none" aria-hidden="true">
+                    <path d="M0 0H506V250H0Z" fill="url(#mx-grid)"/>
+                    <g stroke="#d0e8da" stroke-width="1.2" opacity=".77">
+                      <path d="M10 15H328M10 233H328M23 5V243M313 5V243M43 40V8M151 40V8M291 40V8M290 211V242M42 207V243M28 39H11M28 208H10M294 39H325M294 208H325"/>
+                      <path d="M18 20L28 10M38 20L48 10M146 20L156 10M286 20L296 10M308 20L318 10M18 44L28 34M18 213L28 203M18 238L28 228M308 238L318 228M308 44L318 34M308 213L318 203"/>
+                    </g>
+                    <g stroke="#ecf4e7" stroke-linecap="square">
+                      <path class="mx-draw" pathLength="1" stroke-width="4.6" d="M41 208V39H292V208H41M41 79H132V39M84 78V39M159 207V180H127V208M186 51H139"/>
+                      <g class="mx-furnish" stroke-width="1.7">
+                        <path d="M137 59H182M137 65H182M137 71H182M137 77H182M137 83H182M137 89H182M137 94H182M160 55V88L156 82M160 88L164 82"/>
+                        <path d="M54 95H124V162H54ZM55 109H123M55 151H123M61 96V109M84 96V109M108 96V109M61 150V162M84 150V162M108 150V162M62 96V162M116 96V162M72 120H106V140H72Z"/>
+                        <path d="M182 113H205V168H182ZM215 113H238V168H215ZM182 127H205M215 127H238M258 112H280V188H258Z"/>
+                        <use href="#mx-plant" x="269" y="126"/><use href="#mx-plant" x="269" y="150"/><use href="#mx-plant" x="269" y="175"/>
+                        <use href="#mx-plant" x="55" y="193"/><use href="#mx-plant" x="78" y="193"/><use href="#mx-plant" x="101" y="193"/>
+                        <path d="M92 63H125M92 55H125M92 48H125M55 50H70V67H55Z"/>
+                      </g>
+                    </g>
+                    <g class="mx-room" color="#ffc483">
+                      <path d="M185 37H295V97H185Z" fill="#255952"/>
+                      <path d="M185 37H295V97H185Z" fill="url(#mx-hatch)" fill-opacity=".43" stroke="currentColor" stroke-width="3" stroke-dasharray="7 4"/>
+                      <path d="M184 39V95H227V67Q255 67 255 95H293V38H184" stroke="#ffe0aa" stroke-width="3"/>
+                      <path d="M238 60L273 29H370V47" stroke="currentColor" stroke-width="2.7"/>
+                      <circle cx="238" cy="60" r="6" fill="currentColor"/>
+                    </g>
+                    <path d="M339 13V236M339 166H492" stroke="#efd3ab" opacity=".45"/>
+                    <path class="mx-sweep" d="M19 20V227" stroke="#bcfff4" stroke-width="3"/>
+                  </svg>
+                  <div class="mx-key"><b>مخطط<br>السطح</b><span>غرفة إضافية</span></div>
+                </div>
+                <div class="mx-switch" role="group" aria-label="طابق مخطط السطح بما يظهر في المعاينة">
+                  <button type="button" aria-pressed="false">المخطط المتاح</button>
+                  <button type="button" aria-pressed="true">على الطبيعة</button>
+                </div>
+              </div>
+              <div class="mx-scene mx-test" role="group" aria-label="مقطع هندسي توضيحي لموضع الفحص" hidden>
+                <div class="mx-scan" aria-hidden="true"></div>
+                <div class="mx-spot" aria-hidden="true"></div>
+                <svg class="mx-leader" viewBox="0 0 600 600" aria-hidden="true">
+                  <path class="mx-draw" d="M279 186H211L169 232" fill="none" stroke="#ffe1aa" stroke-width="2.9" pathLength="1"/>
+                </svg>
+                <div class="mx-tube" aria-hidden="true">
+                  <svg viewBox="0 0 300 300" fill="none">
+                    <path d="M0 0H300V300H0Z" fill="url(#mx-grid)"/>
+                    <g transform="rotate(-3 150 150)">
+                      <path fill="#dbc5a4" d="M0 103H300V120H0Z"/>
+                      <path stroke="#624f3e" stroke-width="3" d="M51 103V120M112 103V120M173 103V120M234 103V120"/>
+                      <path fill="#a98a67" d="M0 121H300V137H0Z"/>
+                      <path fill="#d5d2bf" d="M0 147H300V195H0Z"/>
+                      <path color="#605c4b" d="M0 147H300V195H0Z" fill="url(#mx-hatch)" opacity=".44"/>
+                      <path stroke="#fbe7c0" stroke-width="6" d="M0 199H300"/>
+                      <path stroke="#efad69" stroke-width="7" d="M0 142H137L145 136M154 146L163 142H298"/>
+                      <g class="mx-membrane">
+                        <path d="M0 92Q62 98 124 91T300 92V103H0" fill="#91dcde"/>
+                        <path d="M112 107L129 121L122 129L149 143L142 159L157 174L148 195" class="mx-leak" stroke="#156c7c" stroke-width="5" pathLength="1"/>
+                        <circle cx="151" cy="143" r="23" stroke="#fdcf87" stroke-width="3" stroke-dasharray="6 4"/>
+                        <path d="M119 201Q147 213 184 201" stroke="#5bb3ba" stroke-width="7"/>
+                        <path class="mx-droplet" fill="#89e5ef" d="M149 211C146 221 133 232 149 236C165 232 152 220 149 211"/>
+                      </g>
+                      <g class="mx-drain">
+                        <path d="M115 89V185Q115 246 176 246H300V207H178Q155 207 155 181V89" stroke="#e4ca99" fill="#09342f" stroke-width="5"/>
+                        <path d="M103 96H171" stroke="#698980" stroke-width="12"/>
+                        <path d="M109 96H161" stroke="#f4cf96" stroke-width="11" stroke-dasharray="5 6"/>
+                        <path d="M0 78H116Q135 78 135 105V179Q135 226 184 226H300" stroke="#9fe3eb" stroke-width="8" stroke-dasharray="18 15" class="mx-water"/>
+                      </g>
+                    </g>
+                    <path stroke="#edcba0" d="M37 75H255M48 65V85M246 65V85" stroke-width="1.5"/>
+                  </svg>
+                </div>
+                <div class="mx-label"><b>أسفل الشرفة</b><span>أثر رطوبة</span><small>نختبر طبقة العزل</small></div>
+                <div class="mx-switch" role="group" aria-label="بدّل بين موضعي الفحص">
+                  <button type="button" aria-pressed="true">اختبار العزل</button>
+                  <button type="button" aria-pressed="false">مسار الصرف</button>
+                </div>
+              </div>
+              <div class="mx-scene mx-sales" role="group" aria-label="مقارنة عقارات افتراضية بعد ضبط الفروق" hidden>
+                <div class="mx-note">قيمة الفيلا المقارنة<b>بعد التعديل</b><strong>٩٫٨ <small>مليون جنيه</small></strong></div>
+                <div class="mx-comps" role="group" aria-label="اختر فيلا للمقارنة، الأسعار بملايين الجنيهات">
+                  <button type="button" aria-pressed="true"><b>فيلا أ</b><svg aria-hidden="true"><use href="#mx-house"/></svg><strong>١٠٫٠</strong><span>حديقة أكبر</span></button>
+                  <button type="button" aria-pressed="false"><b>فيلا ب</b><svg aria-hidden="true"><use href="#mx-house"/></svg><strong>٩٫٩</strong><span>تشطيب أقل</span></button>
+                  <button type="button" aria-pressed="false"><b>فيلا ج</b><svg aria-hidden="true"><use href="#mx-house"/></svg><strong>١٠٫٥</strong><span>موقع أفضل</span></button>
+                </div>
+                <div class="mx-market">
+                  <div><b>نخصم ٢٠٠ ألف جنيه</b><span>المطلوب ١٠٫٥</span></div>
+                  <div class="mx-ruler"><i></i><u></u></div>
+                  <div dir="ltr"><span>٩٫٨</span><span>١٠٫٠</span><span>١٠٫٢</span><span>١٠٫٥</span></div>
+                </div>
+              </div>
+              <div class="mx-scene mx-income" role="group" aria-label="تأثير مدة التأجير في العائد السنوي" hidden>
+                <div class="mx-note">دفتر الإيجارات<b>إيراد الشهر</b><strong>٣٥ <small>ألف جنيه</small></strong></div>
+                <div class="mx-ledger">
+                  <div class="mx-account"><b>الدخل السنوي</b><strong>٣٥٠ ألفًا</strong><b>المصروفات</b><strong>٩٠ ألفًا</strong><b>الصافي بالجنيه</b><strong>٢٦٠ ألفًا</strong></div>
+                  <div class="mx-ring">
+                    <svg viewBox="0 0 240 240" fill="none" aria-hidden="true">
+                      <circle cx="120" cy="120" r="116" stroke="#eecda1" opacity=".6" stroke-dasharray="1 5.074" stroke-width="5"/>
+                      <circle cx="120" cy="120" r="96" stroke="#68938b" pathLength="120" stroke-dasharray="9 1" stroke-width="21" transform="rotate(-88.5 120 120)"/>
+                      <circle cx="120" cy="120" r="81" stroke="#d8f6dd" opacity=".4"/>
+                      <circle class="mx-gain" cx="120" cy="120" r="96" pathLength="120" stroke="#fac591" stroke-width="21" transform="rotate(-88.5 120 120)"/>
+                    </svg>
+                    <div><strong>٢٫٣٦٪</strong><span>صافي العائد</span></div>
+                  </div>
+                </div>
+                <div class="mx-switch" role="group" aria-label="أشهر التأجير في السنة">
+                  <button type="button" aria-pressed="false">٩ أشهر</button>
+                  <button type="button" aria-pressed="true">١٠ أشهر</button>
+                  <button type="button" aria-pressed="false">١١ شهرًا</button>
+                </div>
+              </div>
+              <div class="mx-scene mx-deal" role="group" aria-label="التفاوض في حال تحمّل البائع أو المشتري تكلفة الإصلاح" hidden>
+                <div class="mx-binder"><img src="logo-ivory.svg" alt="آل ناصر العقارية"><strong>ملفّ المشتري</strong><span>تقرير الفحص</span></div>
+                <div class="mx-offer">
+                  <div class="mx-letterhead">مذكّرة التفاوض <span>٠٥</span></div>
+                  <p>بعد الإصلاح</p><b>١٠ ملايين جنيه</b><p>تكلفة الإصلاح</p><b>١٥٠ ألف جنيه</b>
+                  <span>السعر وفق هذا الافتراض</span><strong>٩٫٨٥ مليون جنيه</strong>
+                  <svg aria-hidden="true"><use href="#mx-script"/></svg>
+                  <em>قيد المراجعة</em>
+                </div>
+                <p class="mx-who">مَن يتحمّل تكلفة الإصلاح؟</p>
+                <div class="mx-switch" role="group" aria-label="اختر من يتحمل تكلفة الإصلاح">
+                  <button type="button" aria-pressed="true">المشتري</button>
+                  <button type="button" aria-pressed="false">البائع</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mx-bar" hidden>
+            <button type="button" class="mx-mode" aria-expanded="false" aria-controls="mx-evidence">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6V4h7l2 2h9v14H3V6Zm0 3h18M8 13h8M8 16h5"/><path d="M2 8l10-6 10 6v10l-10 5-10-5ZM2 8l10 5 10-5M12 13v10"/></svg><span>افتح الملف</span>
+            </button>
+            <button type="button" class="mx-play" aria-pressed="false">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/><path d="M6 5h3v14H6ZM15 5h3v14h-3Z"/></svg><span>شغّل الجولة</span>
+            </button>
+            <button type="button" class="mx-again" aria-label="إعادة مشهد الفحص">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M4 10a8.5 8.5 0 1 1 .45 6"/></svg><span>إعادة المشهد</span>
+            </button>
           </div>
           <div class="ix-slider" hidden>
             <button type="button" data-parts="0"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 7v10l10 5 10-5V7M12 12v10"/></svg>تجميع</button>
