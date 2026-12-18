@@ -43,6 +43,8 @@
     "knowsAbout": ["تمثيل المشتري","التقييم العقاري","إدارة الأملاك","إدارة المحافظ الاستثمارية العقارية"]
   }
   </script>
+  <link rel="stylesheet" href="films/player.css">
+  <script src="films/player.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">انتقل إلى المحتوى</a>
@@ -119,6 +121,7 @@
             <p>ففي الوقت الذي تُكرّس فيه غالبية شركات التسويق العقاري خبراتها ومواردها لبيع عقارات عملائها في أسرع وقت وبأعلى سعر ممكن، يظل هناك سؤال جوهري يستحق أن يُطرح.</p>
             <p class="pull">مَن يُكرّس القدر نفسه من الخبرة والجهد والاهتمام ليضمن للمشتري أن يُحسن الشراء؟</p>
             <p>من هنا، وجدنا في آل ناصر العقارية رسالتنا الحقيقية، وحدّدنا المساحة التي اخترنا أن نشغلها في السوق العقاري المصري، وهي تمثيل المشتري، ورعاية مصالحه، وتسخير خبراتنا وإمكاناتنا لخدمته ومساعدته على اتخاذ القرار العقاري الذي يحقق أهدافه ويحفظ مصالحه على المدى البعيد.</p>
+            <a id="an-watch" class="text-link" href="#films">شاهد أفلام آل ناصر <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
           </div>
           <div class="portrait">
             <div class="blueprint"><img src="about-resort.webp" alt="إطلالة من شرفة مقوّسة على شاطئ البحر الأحمر" width="900" height="1200" decoding="async" loading="lazy">
@@ -129,6 +132,30 @@
               <input id="unveil" hidden type="range" min="0" max="100" value="0" dir="ltr" aria-label="اكشف الصورة من خلف الرسم المعماري">
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="turn" id="films" aria-labelledby="films-title">
+    <div class="sheet block">
+      <div class="wrap">
+        <h2 class="ruled" id="films-title">في صفّ المشتري بالفيديو</h2>
+        <div class="an-cinema">
+          <div class="an-stage">
+            <video id="an-film" controls playsinline preload="none" dir="ltr" aria-label="الصفقة التي لم تتم" poster="films/01.webp" src="films/01.mp4">
+              <track kind="captions" src="films/01.vtt" srclang="ar" label="العربية">
+            </video>
+            <p id="an-caption" aria-live="polite">إمتى تكون نصيحة «بلاش تشتري» أهم خدمة يقدّمها لك وكيلك؟</p>
+            <a class="text-link" href="consultation.html" id="an-action">ابدأ استشارتك</a>
+          </div>
+          <ol aria-label="اختر فيلمًا لتشغيله">
+            <li><a href="films/01.mp4" aria-current="true" data-note="إمتى تكون نصيحة «بلاش تشتري» أهم خدمة يقدّمها لك وكيلك؟" aria-controls="an-film"><span aria-hidden="true"></span><strong>الصفقة التي لم تتم</strong><small dir="ltr">٠:٥٩</small></a></li>
+            <li><a href="films/02.mp4" data-note="شقتان في الشارع نفسه وبالمساحة نفسها. ما الذي يغيّر قيمة كلٍّ منهما؟" aria-controls="an-film"><span aria-hidden="true"></span><strong>المتر بكام؟</strong><small dir="ltr">٠:٥٩</small></a></li>
+            <li><a href="films/03.mp4" data-note="من سند الملكية إلى شروط التسليم، ما الذي نراجعه قبل التوقيع؟" aria-controls="an-film"><span aria-hidden="true"></span><strong>قبل ما تمضي</strong><small dir="ltr">١:٠٢</small></a></li>
+            <li><a href="films/04.mp4" data-note="كيف يغيّر شهران من دون مستأجر نتيجة المقارنة بين شقتين؟" aria-controls="an-film"><span aria-hidden="true"></span><strong>٣٠ ألف أقلّ من ٢٧ ألف؟</strong><small dir="ltr">١:٠٦</small></a></li>
+            <li><a href="films/05.mp4" data-note="كيف تعاين بيتك في مصر من الخارج، من صوت الشارع إلى خصوصية الشرفة؟" aria-controls="an-film"><span aria-hidden="true"></span><strong>افتح لي الشباك</strong><small dir="ltr">١:٠٥</small></a></li>
+          </ol>
         </div>
       </div>
     </div>

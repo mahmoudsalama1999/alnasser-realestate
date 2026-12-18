@@ -1,0 +1,21 @@
+#films-title{margin-bottom:clamp(22px,3vw,42px)}
+.an-cinema{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);gap:clamp(32px,4vw,72px);align-items:start}
+.an-stage{min-width:0}
+#an-film{display:block;width:100%;aspect-ratio:16/9;background:var(--deep);object-fit:contain;border-radius:26px 2px 2px 2px;box-shadow:0 12px 26px #092f2919;scroll-margin-top:calc(var(--nav-h) + 20px)}
+#an-film::cue{font-family:Tahoma,sans-serif;font-size:85%;background:rgba(5,37,32,.88);color:#fff}
+#an-caption{font-size:clamp(17px,1.4vw,21px);line-height:1.75;margin:20px 0 12px}
+#an-action,#an-watch{font-weight:600;color:var(--clay);border-bottom:1px solid var(--copper);padding-bottom:4px}
+#an-watch{margin-top:14px}
+.an-cinema ol{padding:0;margin:0;list-style:none;border-top:1px solid var(--rule)}
+.an-cinema li{margin:0;border-bottom:1px solid var(--rule)}
+.an-cinema li a{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:14px;min-height:clamp(65px,5.5vw,86px);padding:10px 14px;transition:color .2s,background .2s;color:var(--ink)}
+.an-cinema li strong{font-size:clamp(17px,1.42vw,21px);font-weight:600;line-height:1.5}
+.an-cinema li small{font-size:16px;opacity:.86}
+.an-cinema li span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--copper)}
+.an-cinema li span:before{content:'';border-block:6px solid transparent;border-left:10px solid var(--copper);margin-left:3px}
+.an-cinema li a:hover{background:var(--cream)}
+.an-cinema li a[aria-current]{color:var(--ivory);background:var(--green)}
+.an-cinema [aria-current] span{background:var(--gold);border-color:var(--gold)}
+.an-cinema [aria-current] span:before{border-left-color:var(--deep)}
+.an-cinema .an-playing[aria-current] span:before{width:10px;height:13px;border:solid var(--deep);border-width:0 3px;margin:0}
+@media(max-width:890px){.an-cinema{grid-template-columns:1fr;gap:24px}.an-cinema li a{min-height:59px;padding:10px;gap:10px}.an-cinema li strong{font-size:17px}#an-caption{margin-top:14px}}
