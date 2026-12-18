@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مختبر الاستثمار | آل ناصر العقارية</title>
+<meta name="description" content="حلّل تكلفة شراء عقار في مصر، وقارن التمويل والعائد الإيجاري والبيع والبدائل الاستثمارية. احفظ تقريرًا مفصلًا بحساباتك.">
+<meta name="theme-color" content="#0c382f">
+<link rel="canonical" href="https://alnasserrealestate.com/investment.html">
+<link rel="icon" href="logo-emerald.svg">
+<link rel="stylesheet" href="investment.css?v=1">
+<script defer src="investment-math.js?v=1"></script>
+<script defer src="investment-report.js?v=1"></script>
+<script defer src="investment.js?v=1"></script>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+<symbol id="back" viewBox="0 0 24 24"><path d="M3 12h18M14 5l7 7-7 7"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="building" viewBox="0 0 24 24"><path d="M2 21h20M5 21V4l10-2v19m0-13 5 2v11M9 7h2m-2 4h2m-2 4h2"/></symbol>
+<symbol id="rise" viewBox="0 0 24 24"><path d="M3 4v17h18M6 16l5-6 3 3 7-9m-6 0h6v6"/></symbol>
+<symbol id="compare" viewBox="0 0 24 24"><path d="M3 21h18M5 18V9h5v9m4 0V3h5v15"/></symbol>
+<symbol id="editIcon" viewBox="0 0 24 24"><path d="M4 6h4m4 0h8M4 17h9m4 0h3"/><circle cx="10" cy="6" r="2.5"/><circle cx="15" cy="17" r="2.5"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+</svg>
+<header><div class="wrap row">
+ <a class="brand" href="./"><img id="mark" src="logo-ivory.svg" width="78" height="69" alt="آل ناصر العقارية"></a>
+ <a class="home" href="./#portfolio"><svg><use href="#back"/></svg> الرئيسية</a>
+ <div class="push"></div>
+ <button class="printBtn" data-print aria-label="طباعة التقرير"><svg><use href="#print"/></svg><span>طباعة</span></button>
+ <button class="pdfBtn" data-pdf><svg><use href="#download"/></svg> تقرير PDF</button>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+  <div><h1>مختبر الاستثمار</h1><p id="introText">اختبر قرار الشراء من أول دفعة حتى يوم البيع.</p></div>
+  <button class="link" id="guide"><svg><use href="#book"/></svg> دليل المستثمر</button>
+ </div>
+ <nav aria-label="أدوات الاستثمار">
+  <button data-mode="property" aria-pressed="true"><svg><use href="#building"/></svg>تحليل العقار</button>
+  <button data-mode="compare"><svg><use href="#compare"/></svg>المقارنة <b id="savedCount">٠</b></button>
+  <button data-mode="savings"><svg><use href="#rise"/></svg>نموّ رأس المال</button>
+ </nav>
+ <noscript>فعّل جافاسكربت لتشغيل الحسابات على جهازك.</noscript>
+ <div id="workspace">
+  <div id="compact"><button id="edit"><svg><use href="#editIcon"/></svg>تعديل الأرقام</button><button id="see">عرض النتائج</button></div>
+  <div id="desk">
+   <aside id="settings">
+    <div class="row"><h2>بيانات الاستثمار</h2><button id="sample" class="link">مثال جاهز</button></div>
+    <p id="basis"></p>
+    <form id="inputs" autocomplete="off" novalidate></form>
+    <p id="validation" role="alert"></p>
+    <div class="row actions">
+     <button class="primary" id="save">أضف للمقارنة</button>
+     <button id="reset" class="link">مسح القيم</button>
+    </div>
+    <p class="privacy"><svg><use href="#lock"/></svg> تجري الحسابات على جهازك فقط.</p>
+   </aside>
+   <section id="results" aria-label="نتائج التحليل">
+    <div id="invalid" hidden><h2>باقي خطوة لحساب النتائج</h2><p></p><button class="primary" id="fix">راجع البيانات</button></div>
+    <div id="valid">
+     <div class="board">
+      <div class="row"><span id="tag"></span><span id="term"></span></div>
+      <div class="topNumbers" id="highlights"></div>
+      <div class="row plotTop"><h3 id="chartTitle"></h3><select id="chartStyle" aria-label="تغيير الرسم البياني"></select></div>
+      <div id="plot" dir="ltr"></div>
+      <div class="plotFoot"><span id="xStart"></span><span id="plotKey"></span><span id="xEnd"></span></div>
+      <div id="cursorText" aria-live="polite"></div>
+      <input dir="ltr" type="range" id="cursor" min="0" step="1" aria-label="استكشف الرسم شهرًا بشهر">
+      <div id="chartNote"></div>
+     </div>
+     <div id="insight"></div>
+     <section class="panel">
+      <div class="row"><h2>قراءة الأرقام</h2><small>اضغط على أي مؤشر لشرحه</small></div>
+      <div class="tabs" id="metricNav"></div><div id="metrics"></div>
+     </section>
+     <section class="panel" id="timing" hidden></section>
+     <section id="stress" class="panel"></section>
+     <section id="ledger" class="panel">
+      <div class="row"><h2>حركة الأموال</h2><button class="link" id="csv"><svg><use href="#download"/></svg> ملف CSV</button></div>
+      <div class="tabs" id="period"><button data-period="annual" aria-pressed="true">سنوي</button><button data-period="rows">شهري</button><button data-period="debt">جدول الأقساط</button></div>
+      <p id="cashNote"></p>
+      <div class="scroller" id="timeline" tabindex="0"></div>
+      <div class="row" id="paging"></div>
+     </section>
+     <details class="panel" id="method"><summary>كيف أُجريت الحسابات؟</summary><div></div></details>
+    </div>
+   </section>
+  </div>
+ </div>
+ <section id="comparison" hidden></section>
+ <div class="end row"><div><h2>احتفظ بنسخة من تحليلك</h2><p>يشمل التقرير المدخلات والرسوم والنتائج والجداول السنوية.</p></div>
+ <button class="primary" data-pdf><svg><use href="#download"/></svg> تحميل PDF</button></div>
+ <p class="fine">كل النتائج تقديرية وفق مدخلاتك. راجع الأسعار والعقود والرسوم والضرائب مع المختصين قبل اتخاذ القرار. لا يضمن النموذج أي عائد.</p>
+</main>
+<footer><div class="wrap row"><span>آل ناصر العقارية · في صفّ المشتري</span><a href="consultation.html">اطلب استشارة عقارية ←</a></div></footer>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><button id="close" aria-label="إغلاق">×</button></div><div id="explain"></div></dialog>
+<div id="notice" role="status" hidden></div><div id="papers"></div>
+</body></html>

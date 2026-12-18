@@ -182,7 +182,7 @@ footer{background:var(--deep)}
   .lead{font-size:19px}
   .benefits article{padding-inline:22px}
 }
-@media(max-width:900px){
+@media(max-width:1120px){
   :root{--nav-h:75px}
   .brand img{width:72px}
   .bar{gap:14px}
@@ -197,6 +197,8 @@ footer{background:var(--deep)}
   .consult-mobile{display:flex;align-items:center;justify-content:space-between;color:var(--gold);font-weight:600}
   .menu-ready nav a+a{border-top:1px solid var(--light-rule)}
   .menu-ready nav a::after{width:36px}
+}
+@media(max-width:900px){
   .hero .wrap{min-height:460px;padding-block:46px 60px}
   .hero .actions{gap:20px;font-size:16px}
   .hero .btn{min-height:52px;padding-inline:14px}
@@ -653,3 +655,18 @@ footer{background:var(--deep)}
 }
 .curtain::before{content:"";position:absolute;top:0;bottom:0;left:var(--exposed,100%);width:1px;background:#ffdaad;box-shadow:0 0 14px #d28e4c}
 .curtain span{left:clamp(25px,var(--exposed,100%),calc(100% - 25px))}
+
+/* Advanced analysis entry */
+#labLink{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;padding:12px 17px;border-radius:5px;background:var(--green);color:var(--ivory);font-size:17px;font-weight:600;line-height:1.65}
+#labLink small{display:block;font-size:14px;font-weight:400;color:#f9d5af}
+#labLink svg{flex:none;color:var(--gold)}
+#labLink:hover{background:var(--deep)}
+@media(min-width:1121px) and (max-width:1310px){
+  .bar{margin-inline:3vw;gap:12px}
+  .bar nav{gap:1.12vw}
+  .bar nav a{font-size:clamp(14px,1.46vw,17px)}
+  .bar .header-link{padding-inline:12px;font-size:16px}
+}
+@media(min-width:1311px){.bar nav{gap:clamp(14px,1.4vw,25px)}}
+
+.bar .header-link{flex-shrink:0}

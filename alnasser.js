@@ -5,7 +5,7 @@ const byId = id => document.getElementById(id);
 function setupNavigation() {
   const nav = byId('nav');
   const toggle = byId('toggle');
-  const mobile = window.matchMedia('(max-width: 900px)');
+  const mobile = window.matchMedia('(max-width: 1120px)');
   const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
   function setOpen(value) {
     toggle.setAttribute('aria-expanded', String(value));
@@ -330,6 +330,18 @@ function setupCalculator() {
     report.hidden = false;
     chart(current);
     compareUnits();
+  }
+  for (const link of document.querySelectorAll('a[href="investment.html"]')) {
+    link.addEventListener('click', () => {
+      try {
+        sessionStorage.removeItem('alnasser.quick');
+        if (!cost.value.trim() || !rent.value.trim()) return;
+        update();
+        if (current) sessionStorage.setItem('alnasser.quick', JSON.stringify({
+          price:current.price, rent:current.monthly, occupied:current.months, fixed:current.annual
+        }));
+      } catch { /* The lab also works without browser storage. */ }
+    });
   }
   form.addEventListener('input', () => update());
   form.addEventListener('submit', event => {
