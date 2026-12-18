@@ -32,7 +32,7 @@ function setupNavigation() {
   document.body.classList.add('menu-ready');
 
   // Keep the links on the outer, non-sticky anchors, including on reverse navigation.
-  const links = [...nav.querySelectorAll('a'), document.querySelector('.header-link')];
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
   const anchors = links.map(a => byId(a.hash.slice(1)));
   const progress = document.querySelector('.progress');
   let previous = -1;
