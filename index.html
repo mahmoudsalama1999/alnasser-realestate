@@ -26,6 +26,8 @@
   <link rel="preload" href="fonts/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="hero.webp" as="image" fetchpriority="high">
   <link rel="stylesheet" href="alnasser.css?v=consult3">
+  <link rel="stylesheet" href="inspection.css?v=1">
+  <script src="inspection.js?v=1" defer></script>
   <script src="alnasser.js?v=consult3" defer></script>
   <script type="application/ld+json">
   {
@@ -64,6 +66,7 @@
       <a class="consult-mobile" href="consultation.html">طلب استشارة عقارية <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></a>
       <a href="#about">من نحن</a>
       <a href="#pillars">حُسن الشراء</a>
+      <a href="#inspection">فحص العقار</a>
       <a href="#portfolio">إدارة المحافظ</a>
       <a href="#included">خدماتنا</a>
       <a href="#faq">أسئلة شائعة</a>
@@ -304,6 +307,114 @@
       </div>
     </div>
   </article>
+
+  <section id="inspection" class="turn" aria-labelledby="inspection-title">
+    <div class="sheet dark ix-sheet">
+      <div class="wrap ix-layout">
+        <div class="ix-intro">
+          <p class="eyebrow">تجربة الفحص العقاري</p>
+          <h2 id="inspection-title">كيف نفحص عقارك؟</h2>
+          <p>قبل أن نوصيك بالشراء، نبحث عمّا لا تُظهره الصور.</p>
+        </div>
+        <figure class="ix-figure">
+          <figcaption><span>فيلا افتراضية</span><span>السعر المطلوب <b>١٠٫٥ مليون جنيه مصري</b></span></figcaption>
+          <div class="ix-stage" dir="ltr">
+            <svg class="ix-plan" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+              <defs>
+                <pattern id="ix-grid" width="60" height="60" patternUnits="userSpaceOnUse">
+                  <path d="M0 60V0H60M30 0V60M0 30H60" stroke="#9addbc" stroke-width=".65" opacity=".18"/>
+                  <path d="M0 4V0H4M60 56V60H56M60 4V0H56M0 56V60H4" stroke="#e5c69b" opacity=".22"/>
+                </pattern>
+                <pattern id="ix-ticks" width="14" height="60" patternUnits="userSpaceOnUse">
+                  <path d="M0 0H13M0 12H6M0 24H6M0 36H6M0 48H6" stroke="currentColor" stroke-width="1.5"/>
+                </pattern>
+              </defs>
+              <path fill="url(#ix-grid)" d="M0 0H600V600H0Z"/>
+              <g stroke="currentColor">
+                <path d="M5 27V5H27M573 5H595V27M5 573V595H27M573 595H595V573" opacity=".75"/>
+                <path d="M300 0V600M0 300H600" opacity=".32" stroke-dasharray="3 7"/>
+                <g opacity=".29"><circle cx="300" cy="300" r="252" stroke-dasharray="1 7" stroke-width="2"/><circle cx="300" cy="300" r="223" stroke-width=".7"/></g>
+                <path d="M12 446L520 579M23 485L430 233M160 538L596 267M116 405L588 529" stroke-width=".9" opacity=".38"/>
+                <path d="M143 485V91M410 564V166M514 488V84" stroke-dasharray="4 6" opacity=".56" class="ix-plumbs"/>
+                <g transform="translate(60,61) rotate(25)"><circle r="24" opacity=".55"/><path d="M0-32L9 15L0 9L-9 15Z"/><path d="M0-32V9L-9 15Z" fill="currentColor"/></g>
+              </g>
+              <path d="M5 120H19V481H5Z" transform="translate(5)" fill="url(#ix-ticks)" opacity=".55"/>
+            </svg>
+            <div class="ix-model" role="img" aria-label="مجسّم معماري لفيلا من طابقين وسطح، بحديقة ومسبح. يمكن فصل أجزائه لمتابعة مراحل الفحص.">
+              <img class="ix-base" src="inspection-0.webp" alt="" width="1120" height="1120" loading="lazy" decoding="async">
+              <img class="ix-ground" src="inspection-1.webp" alt="" width="1120" height="1120" loading="lazy" decoding="async">
+              <img class="ix-upper" src="inspection-2.webp" alt="" width="1120" height="1120" loading="lazy" decoding="async">
+              <img class="ix-roof" src="inspection-3.webp" alt="" width="1120" height="1120" loading="lazy" decoding="async">
+            </div>
+            <div class="ix-pins" hidden>
+              <button type="button" class="ix-pin" aria-label="١. فحص الملكية والتراخيص">01</button>
+              <button type="button" class="ix-pin" aria-label="٢. المعاينة الهندسية">02</button>
+              <button type="button" class="ix-pin" aria-label="٣. التقييم العقاري">03</button>
+              <button type="button" class="ix-pin" aria-label="٤. تحليل العائد">04</button>
+              <button type="button" class="ix-pin" aria-label="٥. التفاوض">05</button>
+            </div>
+          </div>
+          <div class="ix-slider" hidden>
+            <button type="button" data-parts="0"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 7v10l10 5 10-5V7M12 12v10"/></svg>تجميع</button>
+            <input id="ix-parts" type="range" min="0" max="100" value="100" aria-label="المسافة بين طوابق الفيلا">
+            <button type="button" data-parts="100">فصل الطوابق<svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M2 6l10-5 10 5-10 5zM2 12l10 5 10-5M2 18l10 5 10-5"/></svg></button>
+          </div>
+        </figure>
+        <div class="ix-work">
+          <div class="ix-tabs" role="tablist" aria-label="مراحل فحص الفيلا" hidden>
+            <button type="button" role="tab" id="ix-t1" aria-controls="ix-a1"><svg class="icon" aria-hidden="true" viewBox="0 0 28 28"><path d="M17 25H5V3h12l5 5v5M16 3v6h6M9 12h7M9 16h4M18 21l-1 5 3-1.8 3 1.8-1-5"/><circle cx="20" cy="18" r="3.8"/></svg>الملكية</button>
+            <button type="button" role="tab" id="ix-t2" aria-controls="ix-a2"><svg class="icon" aria-hidden="true" viewBox="0 0 28 28"><path d="M3 12L14 3l11 9M6 10v13h6M22 10v2M22 22l4 4M10 10h5"/><circle cx="18" cy="18" r="5.5"/></svg>المعاينة</button>
+            <button type="button" role="tab" id="ix-t3" aria-controls="ix-a3"><svg class="icon" aria-hidden="true" viewBox="0 0 28 28"><path d="M14 3v22M8 25h12M4 8l20-2M6 8l-4.5 10a5.8 5.8 0 0 0 9 0L6 8M22 6l-4.5 10a5.8 5.8 0 0 0 9 0L22 6M2 18h8M18 16h8"/></svg>التقييم</button>
+            <button type="button" role="tab" id="ix-t4" aria-controls="ix-a4"><svg class="icon" aria-hidden="true" viewBox="0 0 28 28"><path d="M3 24h22M6 20v-4M14 20v-6M22 20v-9M3 13l7-6 5 3 9-7M18 3h6v6"/></svg>العائد</button>
+            <button type="button" role="tab" id="ix-t5" aria-controls="ix-a5"><svg class="icon" aria-hidden="true" viewBox="0 0 28 28"><path d="M16 15H9l-5 4V5h16v6M12 19v3h8l4 3V11h-8M8 10h6"/></svg>التفاوض</button>
+          </div>
+          <div class="ix-files">
+            <div id="ix-a1">
+              <p class="ix-no">٠١ <span>فحص الملكية والتراخيص</span></p>
+              <h3>هل تظهر غرفة السطح في المخطط؟</h3>
+              <p>نراجع سندات الملكية وصفة البائع وبنود العقد، ونطابق ما نراه في الفيلا مع الترخيص والرسومات المعتمدة.</p>
+              <p class="ix-finding">غرفة السطح لا تظهر في نسخة المخطط المتاحة. نطلب مستنداتها قبل أن نحتسب قيمتها.</p>
+            </div>
+            <div id="ix-a2">
+              <p class="ix-no">٠٢ <span>المعاينة الهندسية</span></p>
+              <h3>لماذا أُعيد طلاء جزء من السقف؟</h3>
+              <p>نفحص التشطيبات وآثار الرطوبة، ونتتبّع مع المهندس مصدر أي أثر يظهر أسفل الشرفة قبل تقدير تكلفة إصلاحه.</p>
+              <p class="ix-finding">رصدنا أثر رطوبة تحت الشرفة. نطلب اختبار العزل وعرض سعر للإصلاح قبل الاتفاق.</p>
+            </div>
+            <div id="ix-a3">
+              <p class="ix-no">٠٣ <span>التقييم العقاري</span></p>
+              <h3>هل يستحق العقار السعر المطلوب؟</h3>
+              <p>نقارن صفقات مماثلة ونراعي فروق الموقع والمساحة والتشطيب. ونستعين بمنهج التكلفة أو الدخل حين يناسب طبيعة العقار.</p>
+              <p class="ix-finding">نقدّر القيمة بين ٩٫٨ و١٠٫٢ مليون جنيه بعد الإصلاح، من دون احتساب غرفة السطح.</p>
+            </div>
+            <div id="ix-a4">
+              <p class="ix-no">٠٤ <span>تحليل العائد والمخاطر</span></p>
+              <h3>كيف يؤثّر الشغور في عائدك؟</h3>
+              <p>نفترض إيجارًا شهريًا قدره ٣٥ ألف جنيه ومصروفات سنوية قدرها ٩٠ ألفًا.</p>
+              <div class="ix-months" role="group" aria-label="عدد أشهر التأجير في السنة" hidden>
+                <span>أشهر التأجير</span>
+                <button type="button" data-m="9" aria-pressed="false" aria-label="تسعة أشهر">٩</button>
+                <button type="button" data-m="10" aria-pressed="true" aria-label="عشرة أشهر">١٠</button>
+                <button type="button" data-m="11" aria-pressed="false" aria-label="أحد عشر شهرًا">١١</button>
+              </div>
+              <p class="ix-finding">عند التأجير ١٠ أشهر، يبلغ صافي الدخل ٢٦٠ ألف جنيه سنويًا، أي ٢٫٣٦٪ من تكلفة الشراء والتجهيز البالغة ١١ مليونًا.</p>
+            </div>
+            <div id="ix-a5">
+              <p class="ix-no">٠٥ <span>التفاوض وشروط الشراء</span></p>
+              <h3>متى نقدّم عرضًا للبائع؟</h3>
+              <p>ننتظر مستندات غرفة السطح ونتيجة اختبار العزل. ثم نحدّد معك سقف العرض ومن يتحمّل تكلفة الإصلاح وموعد إنجازه.</p>
+              <p class="ix-finding">نوصي بالتريّث. إذا تحمّلتَ الإصلاح، نخصم تكلفته الموثّقة من تقديرنا لقيمة الفيلا بعد الإصلاح.</p>
+            </div>
+          </div>
+          <div class="ix-actions">
+            <button type="button" class="ix-next" hidden><span>المعاينة الهندسية</span><svg aria-hidden="true" class="icon"><use href="#i-left"/></svg></button>
+            <a class="ix-report" href="inspection-report.pdf" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 2H4v20h16V8l-6-6v6h6M8 13h8M8 17h6"/></svg> نموذج التقرير <bdi>PDF</bdi></a>
+          </div>
+          <a class="text-link ix-contact" href="consultation.html">لديك عقار قيد الدراسة؟ اطلب استشارة<svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="portfolio" class="turn" aria-labelledby="portfolio-title">
     <div class="sheet block dark">
