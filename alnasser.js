@@ -373,15 +373,16 @@ function setupCalculator() {
 // Decorative effects are independent from the navigation, inquiry and calculations.
 function opening() {
   const overlay = byId('overture');
-  let first = !location.hash && !scrollY && !reduce.matches && innerHeight >= 420;
-  try { first = first && !localStorage.getItem('alnasser.opened'); } catch { /* blocked storage */ }
   const start = () => document.body.classList.add('ready');
-  if (!first) return start();
+  if (reduce.matches) return start();
+  // A restored scroll position or a direct section link can scroll the page
+  // automatically. Only actual input should dismiss the logo.
   const logo = overlay.querySelector('.emblem');
-  const events = ['wheel','keydown','touchstart','pointerdown','scroll','pagehide'];
+  const events = ['wheel','keydown','touchstart','pointerdown','pagehide'];
   let started, finished;
   function skip() {
     overlay.hidden = true;
+    byId('skip-intro').removeEventListener('click',skip);
     clearTimeout(started);
     clearTimeout(finished);
     events.forEach(type => window.removeEventListener(type,skip));
@@ -399,7 +400,15 @@ function opening() {
   reduce.addEventListener('change',skip);
   started = setTimeout(start,1460);
   finished = setTimeout(skip,2070);
-  try {localStorage.setItem('alnasser.opened','1');} catch { /* no persistence needed */ }
+}
+
+// A background tab should play the intro when it is first viewed.
+function showOpening() {
+  if (document.hidden) {
+    document.addEventListener('visibilitychange',showOpening,{once:true});
+    return;
+  }
+  opening();
 }
 
 function setupAtlas() {
@@ -561,7 +570,11 @@ setupGallery();
 setupInquiry();
 setupCalculator();
 setupSheets();
-opening();
+showOpening();
+// A page restored by Back/Forward does not run its scripts again.
+window.addEventListener('pageshow', event => {
+  if (event.persisted) showOpening();
+});
 setupAtlas();
 setupArt();
 setupScroll();
