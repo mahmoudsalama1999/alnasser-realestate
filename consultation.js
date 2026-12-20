@@ -173,7 +173,7 @@
     for (let i = 0; i < 4; i++) {
       if (!valid(i)) { show(i); valid(i); return; }
     }
-    window.open('https://wa.me/201095220000?text=' + encodeURIComponent(message),'_blank','noopener,noreferrer');
+    window.open($('directWhatsApp').href + '?text=' + encodeURIComponent(message),'_blank','noopener,noreferrer');
   };
   $('wizard').hidden = false;
   show(0, false);

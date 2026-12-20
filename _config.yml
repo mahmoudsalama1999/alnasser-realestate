@@ -1,0 +1,3 @@
+# Keep the original video assets in Git without serving them on GitHub Pages.
+exclude:
+  - films
