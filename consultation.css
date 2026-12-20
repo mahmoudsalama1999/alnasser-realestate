@@ -85,9 +85,8 @@ textarea{resize:vertical}
 .support a,.support>div{display:flex;align-items:center;justify-content:space-between;min-height:44px;gap:8px}
 .support>div{grid-column:1/-1}
 .support>div a,.support bdi{font-size:16px;color:var(--green);font-weight:600}
-.support>a{border-top:1px solid var(--rule);flex-wrap:wrap}
+.support>a{border-top:1px solid var(--rule);justify-content:center}
 .support bdi{font-variant-numeric:tabular-nums;white-space:nowrap}
-.support>a:last-child bdi{font-weight:400}
 #summary>div{display:flex;justify-content:space-between;align-items:flex-start;border-top:1px solid var(--rule);padding-block:12px;gap:10px}
 dl{display:grid;flex:1;grid-template-columns:minmax(95px,29%) 1fr;gap:3px 8px;min-width:0;font-size:16px}
 dt{color:var(--muted)}

@@ -151,14 +151,11 @@ input[aria-invalid]{border-color:#9b3826}
 .portrait::before{content:"";position:absolute;inset:16px 16px -14px -14px;border:1px solid var(--copper)}
 .contact{padding-block:78px}
 .direct{display:grid;max-width:400px;margin-top:22px}
-.direct a{min-height:50px;border-top:1px solid var(--light-rule);font-size:18px;font-weight:400;justify-content:space-between;flex-wrap:wrap;gap:0 8px;padding-block:6px}
-.direct span{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:15px}
+.direct a{min-height:50px;border-top:1px solid var(--light-rule);font-size:18px;font-weight:400;justify-content:start;flex-wrap:wrap;gap:0 9px;padding-block:6px}
+
 .direct svg{color:var(--gold);width:17px}
 .direct bdi{font-variant-numeric:tabular-nums}
 .direct a[href^="tel:"] bdi{white-space:nowrap}
-.direct a:first-child bdi{font-weight:600}
-.direct a[href^="mailto:"]{justify-content:start;gap:9px}
-@media(max-width:365px){.direct span{font-size:14px;gap:6px}.direct span svg{display:none}}
 .contact h2{font-size:clamp(30px,2.6vw,40px)}
 .inquiry{border-inline-start:1px solid var(--light-rule);padding-inline-start:clamp(40px,5vw,80px)}
 .inquiry select{background:var(--deep);border-color:#7fa098;color:var(--ivory);padding-inline:8px}
