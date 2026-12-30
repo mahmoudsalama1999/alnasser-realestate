@@ -90,8 +90,8 @@ body:not(.past-hero) .header-link{background:transparent;color:var(--ivory);bord
   .hero .btn,.text-link{min-height:52px}
   .social a{height:44px}
 
-  .reach{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 6vw calc(10px + env(safe-area-inset-bottom));background:var(--deep);border-top:1px solid var(--light-rule);transform:translateY(100%);visibility:hidden;transition:transform .24s var(--ease-out),visibility .24s}
-  .reach-on .reach{transform:none;visibility:visible}
+  .reach{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 6vw calc(10px + env(safe-area-inset-bottom));background:var(--deep);border-top:1px solid var(--light-rule)}
+  footer{padding-bottom:var(--bar)}
   .reach a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:5px;font-weight:600;color:var(--ivory);border:1px solid #faf7f180}
   .reach a:first-child{background:var(--gold);color:var(--deep);border-color:var(--gold)}
 }
