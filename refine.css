@@ -1,0 +1,102 @@
+/* Refinement layer over alnasser.css: order, reading comfort and touch. */
+:root{--ease-out:cubic-bezier(.23,1,.32,1);interpolate-size:allow-keywords}
+
+/* Hero */
+.lead b{display:block;color:var(--gold);font-weight:600}
+.hero .btn.primary{background:var(--gold)}
+.hero .btn.primary:hover{background:var(--gold)}
+.header-link{transition:background-color .2s ease,color .2s ease,border-color .2s ease}
+body:not(.past-hero) .header-link{background:transparent;color:var(--ivory);border-color:#faf7f180}
+
+/* Headings stand on their own: no kicker, no side rule */
+.copy .pull{border:0;padding:0;font-size:1.14em;text-wrap:balance}
+.dark .copy .pull{color:var(--ivory)}
+.ix-finding{border-inline-start:0!important;padding-inline-start:0!important}
+
+/* About */
+.about .split{align-items:center}
+.about h2{font-size:clamp(30px,3vw,46px);line-height:1.6;margin-bottom:26px}
+.about .portrait{width:min(100% - 14px,400px)}
+.more{margin-top:22px}
+.more summary{display:inline-flex;min-height:46px;color:var(--clay);gap:12px}
+.more summary::after{width:14px;height:14px}
+.more>div>*+*{margin-top:1em}
+.more>div{padding-top:10px}
+
+/* Five principles, one list */
+#pillars-title{margin-bottom:36px}
+.rule-row{border-top:1px solid var(--rule)}
+.rule-row:last-child{border-bottom:1px solid var(--rule)}
+.rule-row summary{padding-block:24px;gap:28px}
+.rule-row summary>span{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 48px;align-items:baseline;flex:1}
+.rule-row summary b{font:600 clamp(20px,1.7vw,25px)/1.6 Plex,PlexFull,Tahoma,sans-serif;color:var(--green)}
+.rule-row summary small{font-size:18px;font-weight:400;line-height:1.75;color:var(--muted)}
+.rule-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:48px;padding:8px 46px 52px 0;padding-inline:0 46px;align-items:start}
+.rule-body .vignette{margin-top:0;max-width:470px;width:100%}
+.rule-body .vignette img{width:100%;aspect-ratio:1.43;object-fit:cover}
+.rule-body .copy{max-width:66ch}
+
+/* Services: three steps of buying lead, four aftercare services follow */
+.offer{grid-template-columns:repeat(12,minmax(0,1fr));gap:52px clamp(28px,3.4vw,56px);margin-top:44px}
+.offer article:nth-child(n){grid-column:span 3;border:0;border-top:1px solid var(--rule);padding:26px 0 0}
+.offer article:nth-child(-n+3){grid-column:span 4}
+.offer svg{width:40px;height:40px}
+.offer h3{margin-block:14px 6px;font:600 clamp(20px,1.6vw,23px)/1.6 Plex,PlexFull,Tahoma,sans-serif}
+.offer article:nth-child(-n+3) h3{font-size:clamp(21px,1.8vw,26px)}
+.offer p{font-size:18px;max-width:46ch}
+
+/* Vision and mission side by side */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(48px,7vw,120px)}
+.pair h2{margin-bottom:18px;color:var(--gold)}
+.pair .copy{font-size:18.5px}
+
+.agents-head{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.45fr);gap:20px 60px;align-items:start}
+.atlas{margin-top:34px}
+
+/* Touch and press */
+.btn,.header-link,.controls button,.back,.switch,.reach a{transition:transform .16s var(--ease-out),background-color .2s ease,color .2s ease,border-color .2s ease}
+.reach{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .btn:active,.controls button:active,.back:active,.switch:active,.reach a:active{transform:scale(.97)}
+  summary::after{transition:background-size .2s var(--ease-out)}
+  details::details-content{height:0;overflow:clip;opacity:0;transition:height .28s var(--ease-out),opacity .2s ease,content-visibility .28s allow-discrete}
+  details[open]::details-content{height:auto;opacity:1}
+}
+@media(hover:hover) and (pointer:fine){.rule-row summary:hover b,.more summary:hover{color:var(--clay)}}
+
+@media(max-width:900px){
+  .rule-row summary>span,.rule-body,.pair,.agents-head{grid-template-columns:minmax(0,1fr)}
+  .rule-body{gap:22px;padding-bottom:34px;padding-inline:0}
+  .rule-body .vignette{max-width:none}
+  .offer article:nth-child(n){grid-column:span 6}
+  .offer article:first-child{grid-column:1/-1}
+}
+@media(max-width:740px){
+  /* Sheets pin above the contact bar, so their last line is readable before the next one arrives */
+  :root{--bar:calc(69px + env(safe-area-inset-bottom))}
+  .stacked .turn>.sheet:not(.hero):not(.ix-sheet){top:min(var(--nav-h),calc(100vh - var(--bar) - var(--sheet-height)));top:min(var(--nav-h),calc(100dvh - var(--bar) - var(--sheet-height)))}
+
+  .about h2{font-size:clamp(25px,6.7vw,32px);margin-bottom:18px}
+  #pillars-title{margin-bottom:22px}
+  .rule-row summary{padding-block:18px;gap:16px}
+  .rule-row summary small{font-size:16px}
+  .offer{gap:0;margin-top:22px}
+  .offer article:nth-child(n){grid-column:1/-1;gap:2px 17px;padding:22px 0}
+  .offer article:last-child{padding-bottom:0}
+  .offer svg{width:32px;height:32px;margin-top:3px}
+  .offer h3{margin:0}
+  .offer p{font-size:17px}
+  .pair{gap:44px}
+  .hero .btn,.text-link{min-height:52px}
+  .social a{height:44px}
+
+  .reach{position:fixed;z-index:9;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 6vw calc(10px + env(safe-area-inset-bottom));background:var(--deep);border-top:1px solid var(--light-rule);transform:translateY(100%);visibility:hidden;transition:transform .24s var(--ease-out),visibility .24s}
+  .reach-on .reach{transform:none;visibility:visible}
+  .reach a{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border-radius:5px;font-weight:600;color:var(--ivory);border:1px solid #faf7f180}
+  .reach a:first-child{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+}
+@media print{.reach{display:none!important}}
+
+/* Comfortable touch targets for the smallest controls */
+.reset,.method summary{min-height:44px}
+.ix-months button{min-height:44px}
